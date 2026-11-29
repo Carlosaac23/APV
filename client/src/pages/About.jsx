@@ -22,22 +22,16 @@ export default function About() {
             </h1>
 
             <p className='mt-5 text-lg leading-8 text-slate-300'>
-              APV exists to help veterinary professionals stay organized without
-              adding more stress to the day. It brings patient information,
-              treatment notes, and follow-up tracking into a workflow that feels
-              lighter and easier to trust.
+              APV exists to help veterinary professionals stay organized without adding more stress
+              to the day. It brings patient information, treatment notes, and follow-up tracking
+              into a workflow that feels lighter and easier to trust.
             </p>
 
             <div className='mt-8 grid gap-4 sm:grid-cols-3'>
               {numbers.map(item => (
-                <div
-                  key={item.value}
-                  className='rounded-3xl border border-white/10 bg-white/5 p-4'
-                >
+                <div key={item.value} className='rounded-3xl border border-white/10 bg-white/5 p-4'>
                   <p className='text-2xl font-black text-white'>{item.value}</p>
-                  <p className='mt-2 text-sm leading-6 text-slate-300'>
-                    {item.label}
-                  </p>
+                  <p className='mt-2 text-sm leading-6 text-slate-300'>{item.label}</p>
                 </div>
               ))}
             </div>
@@ -49,15 +43,14 @@ export default function About() {
             </span>
 
             <h2 className='mt-6 max-w-2xl text-3xl font-black tracking-tight text-sky-950 md:text-5xl'>
-              APV helps clinics spend less energy on administration and more on
-              the animals they treat.
+              APV helps clinics spend less energy on administration and more on the animals they
+              treat.
             </h2>
 
             <p className='mt-5 max-w-2xl text-lg leading-8 text-slate-600'>
-              The project focuses on one simple idea: patient management should
-              feel calm, readable, and dependable. When records are clear and
-              easy to update, teams communicate better and daily operations run
-              with fewer interruptions.
+              The project focuses on one simple idea: patient management should feel calm, readable,
+              and dependable. When records are clear and easy to update, teams communicate better
+              and daily operations run with fewer interruptions.
             </p>
 
             <div className='mt-8 flex flex-col gap-4 sm:flex-row'>
@@ -89,12 +82,8 @@ export default function About() {
                 <div className='inline-flex rounded-2xl bg-sky-100 p-3 text-sky-700'>
                   <Icon className='size-6' />
                 </div>
-                <h3 className='mt-4 text-xl font-bold text-slate-900'>
-                  {value.title}
-                </h3>
-                <p className='mt-3 leading-7 text-slate-600'>
-                  {value.description}
-                </p>
+                <h3 className='mt-4 text-xl font-bold text-slate-900'>{value.title}</h3>
+                <p className='mt-3 leading-7 text-slate-600'>{value.description}</p>
               </article>
             );
           })}
@@ -113,10 +102,9 @@ export default function About() {
                 Better systems support better care.
               </h2>
               <p className='mt-4 max-w-3xl leading-8 text-slate-600'>
-                APV is not just about storing information. It is about helping a
-                clinic feel more in control, making each patient easier to
-                follow, and creating a workflow that supports the people doing
-                the work every day.
+                APV is not just about storing information. It is about helping a clinic feel more in
+                control, making each patient easier to follow, and creating a workflow that supports
+                the people doing the work every day.
               </p>
             </div>
           </div>
@@ -134,12 +122,8 @@ export default function About() {
                 <div className='inline-flex rounded-2xl bg-sky-100 p-3 text-sky-700'>
                   <Icon className='size-6' />
                 </div>
-                <h3 className='mt-4 text-xl font-bold text-slate-900'>
-                  {feature.title}
-                </h3>
-                <p className='mt-3 leading-7 text-slate-600'>
-                  {feature.description}
-                </p>
+                <h3 className='mt-4 text-xl font-bold text-slate-900'>{feature.title}</h3>
+                <p className='mt-3 leading-7 text-slate-600'>{feature.description}</p>
               </article>
             );
           })}

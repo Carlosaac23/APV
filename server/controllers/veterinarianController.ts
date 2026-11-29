@@ -1,6 +1,8 @@
-import type { Veterinarian } from '../schemas/veterinarianSchema.js';
 import type { Request, Response } from 'express';
+
 import { ObjectId } from 'mongodb';
+
+import type { Veterinarian } from '../schemas/veterinarianSchema.js';
 
 import { client } from '../db/client.js';
 import { forgotPasswordEmail } from '../helpers/forgotPasswordEmail.js';
@@ -55,10 +57,7 @@ export async function confirmVeterinarianAccount(req: Request, res: Response) {
   }
 
   try {
-    await veterinarianClient.updateOne(
-      { token },
-      { $set: { token: null, confirm: true } }
-    );
+    await veterinarianClient.updateOne({ token }, { $set: { token: null, confirm: true } });
 
     res.status(200).json({ msg: 'Account successfully confirmed.' });
   } catch (error) {
@@ -108,10 +107,7 @@ export async function forgotPassword(req: Request, res: Response) {
   const newToken = generateToken();
 
   try {
-    await veterinarianClient.updateOne(
-      { email },
-      { $set: { token: newToken } }
-    );
+    await veterinarianClient.updateOne({ email }, { $set: { token: newToken } });
 
     forgotPasswordEmail({
       name: veterinarian.name,
@@ -208,8 +204,7 @@ export async function updateVeterinarianProfile(req: Request, res: Response) {
 
 export async function updateVeterinarianPassword(req: Request, res: Response) {
   const id = req.veterinarian?._id;
-  const { current_password: currentPassword, new_password: newPassword } =
-    req.body;
+  const { current_password: currentPassword, new_password: newPassword } = req.body;
   const veterinarian = await veterinarianClient.findOne({
     _id: new ObjectId(id),
   });

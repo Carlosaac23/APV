@@ -14,7 +14,7 @@ export default function Register() {
     handlePasswordChange,
     confirmPassword,
     handleConfirmPasswordChange,
-    handleSubmit
+    handleSubmit,
   } = useRegister();
   const { toggleVisibility, changeVisibility } = useVisibility();
 
@@ -22,17 +22,13 @@ export default function Register() {
     <section className='mt-10'>
       <div>
         <h1 className='mx-6 text-center text-3xl font-black text-sky-400 capitalize md:text-5xl lg:text-6xl'>
-          Create your account and manage{' '}
-          <span className='text-sky-950'>your patients</span>
+          Create your account and manage <span className='text-sky-950'>your patients</span>
         </h1>
       </div>
       <div className='mx-auto mt-10 mb-10 max-w-150 rounded-xl border border-gray-200 bg-white p-6 shadow-sm max-sm:mx-6 lg:mt-15'>
         <form onSubmit={handleSubmit}>
           <div className='my-5'>
-            <label
-              className='mb-3 block text-xl font-bold text-sky-800 uppercase'
-              htmlFor='name'
-            >
+            <label className='mb-3 block text-xl font-bold text-sky-800 uppercase' htmlFor='name'>
               Name
             </label>
             <input
@@ -46,10 +42,7 @@ export default function Register() {
             />
           </div>
           <div className='my-5'>
-            <label
-              className='mb-3 block text-xl font-bold text-sky-800 uppercase'
-              htmlFor='email'
-            >
+            <label className='mb-3 block text-xl font-bold text-sky-800 uppercase' htmlFor='email'>
               Email
             </label>
             <input

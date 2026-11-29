@@ -6,9 +6,7 @@ import AuthLayout from '@/layout/AuthLayout';
 const About = lazy(() => import('@/pages/About'));
 const AdminPatients = lazy(() => import('@/pages/AdminPatients'));
 const Login = lazy(() => import('@/pages/Login'));
-const ChangeAccountPassword = lazy(
-  () => import('@/pages/ChangeAccountPassword')
-);
+const ChangeAccountPassword = lazy(() => import('@/pages/ChangeAccountPassword'));
 const ConfirmAccount = lazy(() => import('@/pages/ConfirmAccount'));
 const EditProfile = lazy(() => import('@/pages/EditProfile'));
 const ForgotPassword = lazy(() => import('@/pages/ForgotPassword'));

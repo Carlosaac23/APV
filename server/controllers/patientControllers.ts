@@ -1,6 +1,8 @@
-import type { Patient } from '../schemas/patientSchema.js';
 import type { Request, Response } from 'express';
+
 import { ObjectId } from 'mongodb';
+
+import type { Patient } from '../schemas/patientSchema.js';
 
 import { client } from '../db/client.js';
 
@@ -30,9 +32,7 @@ export async function addPatient(req: Request, res: Response) {
 }
 
 export async function getPatients(req: Request, res: Response) {
-  const patients = await patientClient
-    .find({ veterinarian: req.veterinarian?._id })
-    .toArray();
+  const patients = await patientClient.find({ veterinarian: req.veterinarian?._id }).toArray();
 
   res.json(patients);
 }
@@ -44,9 +44,7 @@ export async function getPatientById(req: Request, res: Response) {
   });
 
   if (!patient) {
-    return res
-      .status(404)
-      .json({ msg: `Patient with ID ${patientID} not found.` });
+    return res.status(404).json({ msg: `Patient with ID ${patientID} not found.` });
   }
 
   const { veterinarian: patientVeterinarian, ...safePatient } = patient;
@@ -65,9 +63,7 @@ export async function updatePatientById(req: Request, res: Response) {
   });
 
   if (!patient) {
-    return res
-      .status(404)
-      .json({ msg: `Patient with ID ${patientID} not found.` });
+    return res.status(404).json({ msg: `Patient with ID ${patientID} not found.` });
   }
 
   const { veterinarian: patientVeterinarian, _id, ...safePatient } = patient;
@@ -103,9 +99,7 @@ export async function deletePatientById(req: Request, res: Response) {
   });
 
   if (!patient) {
-    return res
-      .status(404)
-      .json({ msg: `Patient with ID ${patientID} not found.` });
+    return res.status(404).json({ msg: `Patient with ID ${patientID} not found.` });
   }
 
   const { veterinarian: patientVeterinarian, ..._safePatient } = patient;

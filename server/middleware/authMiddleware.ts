@@ -1,19 +1,13 @@
 import type { Request, Response, NextFunction } from 'express';
+
 import jwt from 'jsonwebtoken';
 import { ObjectId } from 'mongodb';
 
 import { client } from '../db/client.js';
 
-export async function checkAuth(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+export async function checkAuth(req: Request, res: Response, next: NextFunction) {
   let token;
-  if (
-    req.headers.authorization &&
-    req.headers.authorization.startsWith('Bearer')
-  ) {
+  if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
     try {
       token = req.headers.authorization.split(' ')[1];
       const tokenDecoded = jwt.verify(token!, process.env.JWT_SECRET!);

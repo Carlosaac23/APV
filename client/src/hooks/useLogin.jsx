@@ -26,7 +26,7 @@ export function useLogin() {
     try {
       const { data } = await axiosClient.post('/veterinarians/login', {
         email,
-        password
+        password,
       });
 
       localStorage.setItem('apv_token', data.token);

@@ -15,10 +15,7 @@ export default function ForgotPassword() {
       <div className='mx-auto mt-10 max-w-150 rounded-xl border border-gray-200 bg-white p-6 shadow-sm max-sm:mx-6 lg:mt-15'>
         <form onSubmit={handleSubmit}>
           <div className='my-5'>
-            <label
-              className='mb-3 block text-xl font-bold text-sky-800 uppercase'
-              htmlFor='email'
-            >
+            <label className='mb-3 block text-xl font-bold text-sky-800 uppercase' htmlFor='email'>
               Email
             </label>
             <input

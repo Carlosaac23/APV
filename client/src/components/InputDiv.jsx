@@ -6,14 +6,11 @@ export default function InputDiv({
   value,
   onChange,
   autoComplete,
-  spellCheck
+  spellCheck,
 }) {
   return (
     <div className='mb-5'>
-      <label
-        className='mb-2 block text-lg font-bold text-sky-800 uppercase'
-        htmlFor={name}
-      >
+      <label className='mb-2 block text-lg font-bold text-sky-800 uppercase' htmlFor={name}>
         {label}
       </label>
       <input

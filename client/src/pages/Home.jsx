@@ -14,14 +14,12 @@ export default function Home() {
             </span>
 
             <h1 className='mt-6 max-w-2xl text-4xl font-black tracking-tight text-balance text-sky-950 md:text-6xl'>
-              Manage your veterinary patients with clarity, speed, and less
-              daily stress.
+              Manage your veterinary patients with clarity, speed, and less daily stress.
             </h1>
 
             <p className='mt-5 max-w-2xl text-lg leading-8 text-balance text-slate-600'>
-              APV helps you keep patient information tidy, accessible, and easy
-              to update so your team can spend more time caring for pets and
-              less time chasing records.
+              APV helps you keep patient information tidy, accessible, and easy to update so your
+              team can spend more time caring for pets and less time chasing records.
             </p>
 
             <div className='mt-8 flex flex-col gap-4 sm:flex-row'>
@@ -69,28 +67,21 @@ export default function Home() {
                   <div className='rounded-2xl border border-white/10 bg-white/5 p-4'>
                     <p className='text-sm text-slate-300'>Active patients</p>
                     <p className='mt-2 text-3xl font-black'>128</p>
-                    <p className='mt-1 text-sm text-emerald-300'>
-                      Up to date and easy to review
-                    </p>
+                    <p className='mt-1 text-sm text-emerald-300'>Up to date and easy to review</p>
                   </div>
                   <div className='rounded-2xl border border-white/10 bg-white/5 p-4'>
                     <p className='text-sm text-slate-300'>Pending follow-ups</p>
                     <p className='mt-2 text-3xl font-black'>14</p>
-                    <p className='mt-1 text-sm text-cyan-300'>
-                      Clear next actions for the team
-                    </p>
+                    <p className='mt-1 text-sm text-cyan-300'>Clear next actions for the team</p>
                   </div>
                 </div>
 
                 <div className='mt-4 rounded-3xl border border-white/10 bg-white/5 p-5'>
-                  <p className='text-sm font-semibold text-sky-200'>
-                    Why teams like APV
-                  </p>
+                  <p className='text-sm font-semibold text-sky-200'>Why teams like APV</p>
                   <p className='mt-3 text-sm leading-7 text-slate-200'>
-                    A clean workflow makes appointments smoother. Notes are
-                    easier to find, patients are easier to track, and your day
-                    feels less chaotic from the first check-in to the final
-                    update.
+                    A clean workflow makes appointments smoother. Notes are easier to find, patients
+                    are easier to track, and your day feels less chaotic from the first check-in to
+                    the final update.
                   </p>
                 </div>
               </div>
@@ -110,12 +101,8 @@ export default function Home() {
                 <div className='inline-flex rounded-2xl bg-sky-100 p-3 text-sky-700'>
                   <Icon className='size-6' />
                 </div>
-                <h3 className='mt-4 text-xl font-bold text-slate-900'>
-                  {feature.title}
-                </h3>
-                <p className='mt-3 leading-7 text-balance text-slate-600'>
-                  {feature.description}
-                </p>
+                <h3 className='mt-4 text-xl font-bold text-slate-900'>{feature.title}</h3>
+                <p className='mt-3 leading-7 text-balance text-slate-600'>{feature.description}</p>
               </article>
             );
           })}

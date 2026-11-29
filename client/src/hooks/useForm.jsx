@@ -27,13 +27,7 @@ export function useForm() {
   function handleSubmit(e) {
     e.preventDefault();
 
-    if (
-      name === '' ||
-      owner === '' ||
-      email === '' ||
-      discharged === '' ||
-      symptoms === ''
-    ) {
+    if (name === '' || owner === '' || email === '' || discharged === '' || symptoms === '') {
       toast.error('All fields are required');
       return;
     }
@@ -60,6 +54,6 @@ export function useForm() {
     setDischarged,
     symptoms,
     setSymptoms,
-    handleSubmit
+    handleSubmit,
   };
 }

@@ -1,6 +1,8 @@
-import type { VeterinarianEmail } from '../schemas/veterinarianSchema.js';
-import nodemailer from 'nodemailer';
 import type { Options } from 'nodemailer/lib/smtp-transport/index.js';
+
+import nodemailer from 'nodemailer';
+
+import type { VeterinarianEmail } from '../schemas/veterinarianSchema.js';
 export async function registerEmail(data: VeterinarianEmail) {
   const transporter = nodemailer.createTransport({
     host: process.env.EMAIL_HOST,

@@ -1,7 +1,8 @@
-import cors from 'cors';
 import type { CorsOptions } from 'cors';
-import express from 'express';
 import type { Express } from 'express';
+
+import cors from 'cors';
+import express from 'express';
 
 import { connectDB } from './db/client.js';
 import { connectDBMiddleware } from './middleware/connectDBMiddleware.js';

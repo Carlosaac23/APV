@@ -21,8 +21,8 @@ export function PatientsProvider({ children }) {
         const config = {
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`
-          }
+            Authorization: `Bearer ${token}`,
+          },
         };
 
         const { data } = await axiosClient('/patients', config);
@@ -40,23 +40,17 @@ export function PatientsProvider({ children }) {
     const config = {
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     };
 
     // If patient has an ID, it means the patient is being updated
     if (patient.id) {
       try {
-        const { data } = await axiosClient.put(
-          `/patients/${patient.id}`,
-          patient,
-          config
-        );
+        const { data } = await axiosClient.put(`/patients/${patient.id}`, patient, config);
 
         const updatedPatients = patients.map(patientState =>
-          patientState._id === patient.id
-            ? { ...patientState, ...data }
-            : patientState
+          patientState._id === patient.id ? { ...patientState, ...data } : patientState
         );
 
         setPatients(updatedPatients);
@@ -89,25 +83,25 @@ export function PatientsProvider({ children }) {
     toast.info('Are you sure you want to delete this patient?', {
       actionButtonStyle: {
         backgroundColor: 'oklch(70.4% 0.191 22.216)',
-        fontWeight: 'bold'
+        fontWeight: 'bold',
       },
       cancelButtonStyle: {
         backgroundColor: 'oklch(74.6% 0.16 232.661)',
         color: 'white',
-        fontWeight: 'bold'
+        fontWeight: 'bold',
       },
       style: {
         backgroundColor: 'oklch(97.7% 0.013 236.62)',
-        color: 'oklch(74.6% 0.16 232.661)'
+        color: 'oklch(74.6% 0.16 232.661)',
       },
       action: {
         label: 'Yes',
-        onClick: () => confirmDelete(patientId)
+        onClick: () => confirmDelete(patientId),
       },
       cancel: {
         label: 'No',
-        onClick: () => toast.dismiss()
-      }
+        onClick: () => toast.dismiss(),
+      },
     });
   }
 
@@ -117,18 +111,13 @@ export function PatientsProvider({ children }) {
       const config = {
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        }
+          Authorization: `Bearer ${token}`,
+        },
       };
 
-      const { data } = await axiosClient.delete(
-        `/patients/${patientId}`,
-        config
-      );
+      const { data } = await axiosClient.delete(`/patients/${patientId}`, config);
 
-      const updatedPatients = patients.filter(
-        patientState => patientState._id !== patientId
-      );
+      const updatedPatients = patients.filter(patientState => patientState._id !== patientId);
       setPatients(updatedPatients);
       return toast.success(data?.msg);
     } catch (error) {

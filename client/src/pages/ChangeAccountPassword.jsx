@@ -10,12 +10,9 @@ export default function ChangeAccountPassword() {
   return (
     <>
       <AdminNav />
-      <h2 className='mt-8 text-center text-2xl font-black md:text-3xl'>
-        Change Password
-      </h2>
+      <h2 className='mt-8 text-center text-2xl font-black md:text-3xl'>Change Password</h2>
       <p className='mt-3 mb-10 text-center md:text-xl'>
-        Modify your{' '}
-        <span className='font-bold text-sky-400'>password here</span>
+        Modify your <span className='font-bold text-sky-400'>password here</span>
       </p>
 
       <div className='flex justify-center'>
@@ -35,9 +32,7 @@ export default function ChangeAccountPassword() {
                 id='current_password'
                 placeholder='Enter your current password'
                 value={password.current_password}
-                onChange={e =>
-                  setPassword({ ...password, [e.target.name]: e.target.value })
-                }
+                onChange={e => setPassword({ ...password, [e.target.name]: e.target.value })}
               />
               <VisibilityButton
                 toggleVisibility={toggleVisibility}
@@ -59,9 +54,7 @@ export default function ChangeAccountPassword() {
                 id='new_password'
                 placeholder='Enter your new password'
                 value={password.new_password}
-                onChange={e =>
-                  setPassword({ ...password, [e.target.name]: e.target.value })
-                }
+                onChange={e => setPassword({ ...password, [e.target.name]: e.target.value })}
               />
               <VisibilityButton
                 toggleVisibility={toggleVisibility}

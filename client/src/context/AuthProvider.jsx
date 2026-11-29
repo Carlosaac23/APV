@@ -21,8 +21,8 @@ export function AuthProvider({ children }) {
     const config = {
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     };
 
     try {
@@ -57,8 +57,8 @@ export function AuthProvider({ children }) {
     const config = {
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     };
 
     try {
@@ -83,8 +83,8 @@ export function AuthProvider({ children }) {
     const config = {
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     };
 
     try {
@@ -107,7 +107,7 @@ export function AuthProvider({ children }) {
         authUser,
         logout,
         updateProfile,
-        savePassword
+        savePassword,
       }}
     >
       {children}

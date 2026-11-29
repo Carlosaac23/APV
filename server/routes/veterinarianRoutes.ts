@@ -28,8 +28,4 @@ veterinarianRoutes
 // Private routes
 veterinarianRoutes.get('/profile', checkAuth, getVeterinarianProfile);
 veterinarianRoutes.put('/profile/:id', checkAuth, updateVeterinarianProfile);
-veterinarianRoutes.put(
-  '/update-password',
-  checkAuth,
-  updateVeterinarianPassword
-);
+veterinarianRoutes.put('/update-password', checkAuth, updateVeterinarianPassword);

@@ -19,10 +19,7 @@ export function useRecover() {
     }
 
     try {
-      const { data } = await axiosClient.post(
-        '/veterinarians/forgot-password',
-        { email }
-      );
+      const { data } = await axiosClient.post('/veterinarians/forgot-password', { email });
 
       setEmail('');
 

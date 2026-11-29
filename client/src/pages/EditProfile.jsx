@@ -7,12 +7,9 @@ export default function EditProfile() {
   return (
     <>
       <AdminNav />
-      <h2 className='mt-8 text-center text-2xl font-black md:text-3xl'>
-        Edit Profile
-      </h2>
+      <h2 className='mt-8 text-center text-2xl font-black md:text-3xl'>Edit Profile</h2>
       <p className='mt-3 mb-10 text-center md:text-xl'>
-        Modify your{' '}
-        <span className='font-bold text-sky-400'>information here </span>
+        Modify your <span className='font-bold text-sky-400'>information here </span>
       </p>
 
       <div className='flex justify-center'>
@@ -31,9 +28,7 @@ export default function EditProfile() {
                 name='name'
                 id='name'
                 value={profile.name || ''}
-                onChange={e =>
-                  setProfile({ ...profile, [e.target.name]: e.target.value })
-                }
+                onChange={e => setProfile({ ...profile, [e.target.name]: e.target.value })}
               />
             </div>
 
@@ -50,9 +45,7 @@ export default function EditProfile() {
                 name='web'
                 id='web'
                 value={profile.web || ''}
-                onChange={e =>
-                  setProfile({ ...profile, [e.target.name]: e.target.value })
-                }
+                onChange={e => setProfile({ ...profile, [e.target.name]: e.target.value })}
               />
             </div>
 
@@ -69,9 +62,7 @@ export default function EditProfile() {
                 name='phone'
                 id='phone'
                 value={profile.phone || ''}
-                onChange={e =>
-                  setProfile({ ...profile, [e.target.name]: e.target.value })
-                }
+                onChange={e => setProfile({ ...profile, [e.target.name]: e.target.value })}
               />
             </div>
 
@@ -88,9 +79,7 @@ export default function EditProfile() {
                 name='email'
                 id='email'
                 value={profile.email || ''}
-                onChange={e =>
-                  setProfile({ ...profile, [e.target.name]: e.target.value })
-                }
+                onChange={e => setProfile({ ...profile, [e.target.name]: e.target.value })}
               />
             </div>
 

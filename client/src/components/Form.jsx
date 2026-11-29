@@ -14,7 +14,7 @@ export default function Form() {
     setDischarged,
     symptoms,
     setSymptoms,
-    handleSubmit
+    handleSubmit,
   } = useForm();
 
   return (
@@ -64,10 +64,7 @@ export default function Form() {
           autoComplete='off'
         />
         <div className='mb-5'>
-          <label
-            className='mb-2 block text-lg font-bold text-sky-800 uppercase'
-            htmlFor='symptoms'
-          >
+          <label className='mb-2 block text-lg font-bold text-sky-800 uppercase' htmlFor='symptoms'>
             Pet Symptoms
           </label>
           <textarea

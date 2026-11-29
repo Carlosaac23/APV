@@ -6,7 +6,7 @@ import { useAuth } from '@/context/AuthProvider';
 export function useChangePassword() {
   const [password, setPassword] = useState({
     current_password: '',
-    new_password: ''
+    new_password: '',
   });
   const { savePassword } = useAuth();
 
@@ -26,7 +26,7 @@ export function useChangePassword() {
     await savePassword(password);
     setPassword({
       current_password: '',
-      new_password: ''
+      new_password: '',
     });
   }
 

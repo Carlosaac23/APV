@@ -6,8 +6,7 @@ import { useVisibility } from '@/hooks/useVisibility';
 
 export default function ResetPassword() {
   const { toggleVisibility, changeVisibility } = useVisibility();
-  const { password, setPassword, validToken, modifiedPassword, handleSubmit } =
-    useReset();
+  const { password, setPassword, validToken, modifiedPassword, handleSubmit } = useReset();
 
   return (
     <section className='mt-10'>

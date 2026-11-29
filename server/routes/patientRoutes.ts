@@ -11,10 +11,7 @@ import { checkAuth } from '../middleware/authMiddleware.js';
 
 export const patientRoutes: Router = Router();
 
-patientRoutes
-  .route('/')
-  .post(checkAuth, addPatient)
-  .get(checkAuth, getPatients);
+patientRoutes.route('/').post(checkAuth, addPatient).get(checkAuth, getPatients);
 patientRoutes
   .route('/:patientID')
   .get(checkAuth, getPatientById)

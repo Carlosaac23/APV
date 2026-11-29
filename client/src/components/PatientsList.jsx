@@ -16,9 +16,7 @@ export default function PatientsList() {
         </>
       ) : (
         <>
-          <h2 className='text-sly-950 my-6 text-center font-bold'>
-            No Patients Yet
-          </h2>
+          <h2 className='text-sly-950 my-6 text-center font-bold'>No Patients Yet</h2>
         </>
       )}
     </>

@@ -17,8 +17,7 @@ export default function Patient({ patient }) {
         Email: <span className='font-normal text-black'>{email}</span>
       </p>
       <p className='mb-1 font-semibold text-sky-800'>
-        Discharged:{' '}
-        <span className='font-normal text-black'>{formatDate(discharged)}</span>
+        Discharged: <span className='font-normal text-black'>{formatDate(discharged)}</span>
       </p>
       <p className='mb-1 font-semibold text-sky-800'>
         Symptoms: <span className='font-normal text-black'>{symptoms}</span>

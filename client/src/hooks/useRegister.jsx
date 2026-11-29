@@ -39,9 +39,7 @@ export function useRegister() {
     }
 
     if (password.length < 6) {
-      toast.error(
-        'The password is very short. It must be longer than 6 characters.'
-      );
+      toast.error('The password is very short. It must be longer than 6 characters.');
       return;
     }
 
@@ -49,7 +47,7 @@ export function useRegister() {
       const { data } = await axiosClient.post('/veterinarians', {
         name,
         email,
-        password
+        password,
       });
 
       setName('');
@@ -72,6 +70,6 @@ export function useRegister() {
     handlePasswordChange,
     confirmPassword,
     handleConfirmPasswordChange,
-    handleSubmit
+    handleSubmit,
   };
 }

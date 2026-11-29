@@ -1,10 +1,7 @@
 import { Eye, EyeClosed } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 
-export default function VisibilityButton({
-  toggleVisibility,
-  changeVisibility
-}) {
+export default function VisibilityButton({ toggleVisibility, changeVisibility }) {
   return (
     <>
       <button type='button' aria-label='button' onClick={changeVisibility}>
@@ -18,7 +15,7 @@ export default function VisibilityButton({
             transition={{
               type: 'spring',
               duration: 0.2,
-              bounce: 0
+              bounce: 0,
             }}
           >
             {toggleVisibility === 'password' ? <EyeClosed /> : <Eye />}

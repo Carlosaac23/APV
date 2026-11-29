@@ -2,7 +2,7 @@ import type { Request, Response } from 'express';
 
 import { ObjectId } from 'mongodb';
 
-import type { Patient } from '../schemas/patientSchema.js';
+import type { Patient } from '../schemas/patient-schema.js';
 
 import { client } from '../db/client.js';
 

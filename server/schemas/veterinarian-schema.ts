@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb';
 import { z } from 'zod';
 
-import { generateToken } from '../helpers/generateToken.js';
+import { generateToken } from '../helpers/generate-token.js';
 
 const veterinarianSchema = z.object({
   id: z.instanceof(ObjectId).optional(),

@@ -5,9 +5,9 @@ import cors from 'cors';
 import express from 'express';
 
 import { connectDB } from './db/client.js';
-import { connectDBMiddleware } from './middleware/connectDBMiddleware.js';
-import { patientRoutes } from './routes/patientRoutes.js';
-import { veterinarianRoutes } from './routes/veterinarianRoutes.js';
+import { connectDBMiddleware } from './middleware/connect-db-middleware.js';
+import { patientRoutes } from './routes/patient-routes.js';
+import { veterinarianRoutes } from './routes/veterinarian-routes.js';
 
 const app: Express = express();
 app.use(express.json());

@@ -6,8 +6,8 @@ import {
   getPatientById,
   updatePatientById,
   deletePatientById,
-} from '../controllers/patientControllers.js';
-import { checkAuth } from '../middleware/authMiddleware.js';
+} from '../controllers/patient-controller.js';
+import { checkAuth } from '../middleware/auth-middleware.js';
 
 export const patientRoutes: Router = Router();
 

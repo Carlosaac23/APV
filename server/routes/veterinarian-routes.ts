@@ -10,8 +10,8 @@ import {
   getVeterinarianProfile,
   updateVeterinarianProfile,
   updateVeterinarianPassword,
-} from '../controllers/veterinarianController.js';
-import { checkAuth } from '../middleware/authMiddleware.js';
+} from '../controllers/veterinarian-controller.js';
+import { checkAuth } from '../middleware/auth-middleware.js';
 
 export const veterinarianRoutes: Router = Router();
 

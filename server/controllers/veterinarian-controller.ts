@@ -2,15 +2,15 @@ import type { Request, Response } from 'express';
 
 import { ObjectId } from 'mongodb';
 
-import type { Veterinarian } from '../schemas/veterinarianSchema.js';
+import type { Veterinarian } from '../schemas/veterinarian-schema.js';
 
 import { client } from '../db/client.js';
-import { forgotPasswordEmail } from '../helpers/forgotPasswordEmail.js';
-import { generateHashPassword } from '../helpers/generateHash.js';
-import { generateJWT } from '../helpers/generateJWT.js';
-import { generateToken } from '../helpers/generateToken.js';
-import { registerEmail } from '../helpers/registerEmail.js';
-import { validateHashedPassword } from '../helpers/validatePassword.js';
+import { forgotPasswordEmail } from '../helpers/forgot-password-email.js';
+import { generateHashPassword } from '../helpers/generate-hash.js';
+import { generateJWT } from '../helpers/generate-jwt.js';
+import { generateToken } from '../helpers/generate-token.js';
+import { registerEmail } from '../helpers/register-email.js';
+import { validateHashedPassword } from '../helpers/validate-password.js';
 
 const veterinarianClient = client.db('apv').collection('veterinarians');
 

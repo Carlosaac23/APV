@@ -2,7 +2,7 @@ import type { Options } from 'nodemailer/lib/smtp-transport/index.js';
 
 import nodemailer from 'nodemailer';
 
-import type { VeterinarianEmail } from '../schemas/veterinarianSchema.js';
+import type { VeterinarianEmail } from '../schemas/veterinarian-schema.js';
 export async function forgotPasswordEmail(data: VeterinarianEmail) {
   const transporter = nodemailer.createTransport({
     host: process.env.EMAIL_HOST,

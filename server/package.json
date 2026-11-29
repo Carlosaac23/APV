@@ -34,6 +34,7 @@
     "@types/nodemailer": "^7.0.11",
     "oxfmt": "^0.47.0",
     "oxlint": "^1.43.0",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3"
   }
 }

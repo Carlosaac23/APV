@@ -1,8 +1,8 @@
 import { Eye, EyeClosed } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-import { useReset } from '@/hooks/useReset';
-import { useVisibility } from '@/hooks/useVisibility';
+import { useReset } from '@/hooks/use-reset';
+import { useVisibility } from '@/hooks/use-visibility';
 
 export default function ResetPassword() {
   const { toggleVisibility, changeVisibility } = useVisibility();

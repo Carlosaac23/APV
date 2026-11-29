@@ -1,8 +1,8 @@
 import { PawPrint } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-import { values, numbers } from '@/helpers/aboutArrays';
-import { features } from '@/helpers/homeArrays';
+import { values, numbers } from '@/helpers/about-arrays';
+import { features } from '@/helpers/home-array';
 
 export default function About() {
   return (

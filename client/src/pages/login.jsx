@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 
-import VisibilityButton from '@/components/VisibilityButton';
-import { useLogin } from '@/hooks/useLogin';
-import { useVisibility } from '@/hooks/useVisibility';
+import VisibilityButton from '@/components/visibility-button';
+import { useLogin } from '@/hooks/use-login';
+import { useVisibility } from '@/hooks/use-visibility';
 
 export default function Login() {
   const { toggleVisibility, changeVisibility } = useVisibility();

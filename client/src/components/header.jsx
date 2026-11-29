@@ -2,7 +2,7 @@ import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import { useAuth } from '@/context/AuthProvider';
+import { useAuth } from '@/context/auth-provider';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);

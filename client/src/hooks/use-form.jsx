@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
-import { usePatients } from '@/context/PatientsProvider';
+import { usePatients } from '@/context/patients-provider';
 
 export function useForm() {
   const [id, setId] = useState(null);

@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 
-import VisibilityButton from '@/components/VisibilityButton';
-import { useRegister } from '@/hooks/useRegister';
-import { useVisibility } from '@/hooks/useVisibility';
+import VisibilityButton from '@/components/visibility-button';
+import { useRegister } from '@/hooks/use-register';
+import { useVisibility } from '@/hooks/use-visibility';
 
 export default function Register() {
   const {

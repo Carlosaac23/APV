@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
 import { axiosClient } from '@/config/axios';
-import { useAuth } from '@/context/AuthProvider';
+import { useAuth } from '@/context/auth-provider';
 
 export function useLogin() {
   const [email, setEmail] = useState('');

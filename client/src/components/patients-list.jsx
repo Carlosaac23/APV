@@ -1,5 +1,5 @@
-import Patient from '@/components/Patient';
-import { usePatients } from '@/context/PatientsProvider';
+import Patient from '@/components/patient';
+import { usePatients } from '@/context/patients-provider';
 
 export default function PatientsList() {
   const { patients } = usePatients();

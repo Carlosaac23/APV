@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
-import { useAuth } from '@/context/AuthProvider';
+import { useAuth } from '@/context/auth-provider';
 
 export function useEditProfile() {
   const [profile, setProfile] = useState({});

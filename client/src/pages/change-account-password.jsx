@@ -1,7 +1,7 @@
-import AdminNav from '@/components/AdminNav';
-import VisibilityButton from '@/components/VisibilityButton';
-import { useChangePassword } from '@/hooks/useChangePassword';
-import { useVisibility } from '@/hooks/useVisibility';
+import AdminNav from '@/components/admin-nav';
+import VisibilityButton from '@/components/visibility-button';
+import { useChangePassword } from '@/hooks/use-change-password';
+import { useVisibility } from '@/hooks/use-visibility';
 
 export default function ChangeAccountPassword() {
   const { changeVisibility, toggleVisibility } = useVisibility();

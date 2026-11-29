@@ -1,6 +1,6 @@
-import Form from '@/components/Form';
-import PatientsList from '@/components/PatientsList';
-import { useToggleForm } from '@/hooks/useToggleForm';
+import Form from '@/components/form';
+import PatientsList from '@/components/patients-list';
+import { useToggleForm } from '@/hooks/use-toggle-form';
 
 export default function AdminPatients() {
   const { showForm, toggleForm } = useToggleForm();

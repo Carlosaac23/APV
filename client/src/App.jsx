@@ -1,19 +1,19 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 
-import AdminLayout from '@/layout/AdminLayout';
-import AuthLayout from '@/layout/AuthLayout';
-const About = lazy(() => import('@/pages/About'));
-const AdminPatients = lazy(() => import('@/pages/AdminPatients'));
-const Login = lazy(() => import('@/pages/Login'));
-const ChangeAccountPassword = lazy(() => import('@/pages/ChangeAccountPassword'));
-const ConfirmAccount = lazy(() => import('@/pages/ConfirmAccount'));
-const EditProfile = lazy(() => import('@/pages/EditProfile'));
-const ForgotPassword = lazy(() => import('@/pages/ForgotPassword'));
-const Register = lazy(() => import('@/pages/Register'));
-const ResetPassword = lazy(() => import('@/pages/ResetPassword'));
+import AdminLayout from '@/layout/admin-layout';
+import AuthLayout from '@/layout/auth-layout';
+const About = lazy(() => import('@/pages/about'));
+const AdminPatients = lazy(() => import('@/pages/admin-patients'));
+const Login = lazy(() => import('@/pages/login'));
+const ChangeAccountPassword = lazy(() => import('@/pages/change-account-password'));
+const ConfirmAccount = lazy(() => import('@/pages/confirm-account'));
+const EditProfile = lazy(() => import('@/pages/edit-profile'));
+const ForgotPassword = lazy(() => import('@/pages/forgot-password'));
+const Register = lazy(() => import('@/pages/register'));
+const ResetPassword = lazy(() => import('@/pages/reset-password'));
 import { Spinner } from '@/components/ui/spinner';
-import Home from '@/pages/Home';
+import Home from '@/pages/home';
 
 export default function App() {
   return (

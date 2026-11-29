@@ -1,5 +1,5 @@
-import { usePatients } from '@/context/PatientsProvider';
-import { formatDate } from '@/helpers/formatDate';
+import { usePatients } from '@/context/patients-provider';
+import { formatDate } from '@/helpers/format-date';
 
 export default function Patient({ patient }) {
   const { _id, name, owner, email, discharged, symptoms } = patient;

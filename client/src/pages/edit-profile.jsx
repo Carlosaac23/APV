@@ -1,5 +1,5 @@
-import AdminNav from '@/components/AdminNav';
-import { useEditProfile } from '@/hooks/useEditProfile';
+import AdminNav from '@/components/admin-nav';
+import { useEditProfile } from '@/hooks/use-edit-profile';
 
 export default function EditProfile() {
   const { profile, setProfile, handleSubmit } = useEditProfile();

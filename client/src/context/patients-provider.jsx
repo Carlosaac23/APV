@@ -2,7 +2,7 @@ import { createContext, useState, useEffect, useContext } from 'react';
 import { toast } from 'sonner';
 
 import { axiosClient } from '@/config/axios';
-import { useAuth } from '@/context/AuthProvider';
+import { useAuth } from '@/context/auth-provider';
 
 const PatientsContext = createContext();
 

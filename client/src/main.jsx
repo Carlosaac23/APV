@@ -5,10 +5,10 @@ import { BrowserRouter } from 'react-router-dom';
 import { Toaster } from 'sonner';
 
 import App from '@/App.jsx';
-import Footer from '@/components/Footer';
-import Header from '@/components/Header';
-import { AuthProvider } from '@/context/AuthProvider';
-import { PatientsProvider } from '@/context/PatientsProvider';
+import Footer from '@/components/footer';
+import Header from '@/components/header';
+import { AuthProvider } from '@/context/auth-provider';
+import { PatientsProvider } from '@/context/patients-provider';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

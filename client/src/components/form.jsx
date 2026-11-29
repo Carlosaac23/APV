@@ -1,5 +1,5 @@
-import InputDiv from '@/components/InputDiv';
-import { useForm } from '@/hooks/useForm';
+import InputDiv from '@/components/input-div';
+import { useForm } from '@/hooks/use-form';
 
 export default function Form() {
   const {

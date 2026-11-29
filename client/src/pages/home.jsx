@@ -1,7 +1,7 @@
 import { CheckCircle2, HeartPulse } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-import { features, highlights } from '@/helpers/homeArrays';
+import { features, highlights } from '@/helpers/home-array';
 
 export default function Home() {
   return (

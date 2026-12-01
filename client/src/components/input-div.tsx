@@ -1,3 +1,16 @@
+import type { ChangeEventHandler } from 'react';
+
+type InputDivProps = {
+  type: string;
+  name: string;
+  placeholder: string;
+  label: string;
+  value: string;
+  onChange: ChangeEventHandler<HTMLInputElement, HTMLInputElement>;
+  autoComplete: string;
+  spellCheck: boolean | undefined;
+};
+
 export default function InputDiv({
   type,
   name,
@@ -7,7 +20,7 @@ export default function InputDiv({
   onChange,
   autoComplete,
   spellCheck,
-}) {
+}: InputDivProps) {
   return (
     <div className='mb-5'>
       <label className='mb-2 block text-lg font-bold text-sky-800 uppercase' htmlFor={name}>

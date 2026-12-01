@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { Toaster } from 'sonner';
 
-import App from '@/App.jsx';
+import App from '@/App.tsx';
 import Footer from '@/components/footer';
 import Header from '@/components/header';
 import { AuthProvider } from '@/context/auth-provider';

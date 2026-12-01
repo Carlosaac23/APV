@@ -1,7 +1,17 @@
+import type { MouseEventHandler } from 'react';
+
 import { Eye, EyeClosed } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 
-export default function VisibilityButton({ toggleVisibility, changeVisibility }) {
+type VisibilityButtonProps = {
+  toggleVisibility: string;
+  changeVisibility: MouseEventHandler<HTMLButtonElement>;
+};
+
+export default function VisibilityButton({
+  toggleVisibility,
+  changeVisibility,
+}: VisibilityButtonProps) {
   return (
     <>
       <button type='button' aria-label='button' onClick={changeVisibility}>

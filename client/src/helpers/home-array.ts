@@ -1,6 +1,12 @@
 import { HeartPulse, ShieldCheck, Stethoscope } from 'lucide-react';
 
-export const features = [
+interface Feature {
+  icon: typeof HeartPulse;
+  title: string;
+  description: string;
+}
+
+export const features: Feature[] = [
   {
     icon: HeartPulse,
     title: 'Patient records that stay organized',
@@ -21,7 +27,7 @@ export const features = [
   },
 ];
 
-export const highlights = [
+export const highlights: string[] = [
   'Create and review patient histories in seconds',
   'Track important follow-ups and appointments',
   'Give your clinic a cleaner and more reliable workflow',

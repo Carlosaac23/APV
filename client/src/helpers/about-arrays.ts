@@ -1,6 +1,12 @@
 import { HeartHandshake, Users, Sparkles } from 'lucide-react';
 
-export const values = [
+interface Value {
+  icon: typeof HeartHandshake;
+  title: string;
+  description: string;
+}
+
+export const values: Value[] = [
   {
     icon: HeartHandshake,
     title: 'Care first',
@@ -21,7 +27,12 @@ export const values = [
   },
 ];
 
-export const numbers = [
+interface Number {
+  value: string;
+  label: string;
+}
+
+export const numbers: Number[] = [
   { value: '1 place', label: 'for patient details, history, and follow-ups' },
   { value: 'Less chaos', label: 'during busy schedules and handoffs' },
   { value: 'More focus', label: 'on care instead of admin friction' },

@@ -3,6 +3,7 @@ import { usePatients } from '@/context/patients-provider';
 
 export default function PatientsList() {
   const { patients } = usePatients();
+  console.log('patients', patients);
 
   return (
     <>

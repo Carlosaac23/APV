@@ -1,7 +1,20 @@
 import { usePatients } from '@/context/patients-provider';
 import { formatDate } from '@/helpers/format-date';
 
-export default function Patient({ patient }) {
+interface Patient {
+  _id: string;
+  name: string;
+  owner: string;
+  email: string;
+  discharged: boolean;
+  symptoms: string;
+}
+
+interface PatientProps {
+  patient: Patient;
+}
+
+export default function Patient({ patient }: PatientProps) {
   const { _id, name, owner, email, discharged, symptoms } = patient;
   const { editPatient, deletePatient } = usePatients();
 

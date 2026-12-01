@@ -1,8 +1,10 @@
+import type { ComponentProps } from 'react';
+
 import { Loader2Icon } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 
-function Spinner({ className, ...props }) {
+function Spinner({ className, ...props }: ComponentProps<typeof Loader2Icon>) {
   return (
     <Loader2Icon
       role='status'

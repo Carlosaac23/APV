@@ -2,7 +2,7 @@
 
 ## Project Structure
 
-- `client/` contains the React and Vite app. Route screens live in `client/src/pages/`, reusable UI in `client/src/components/`, and shared styling in `client/src/index.css`. See `client/AGENTS.md` for frontend conventions.
+- `client/` contains the React and Vite app. Route screens live in `client/src/pages/`, reusable UI in `client/src/components/`, and shared styling in `client/src/index.css`.
 - `server/` contains the TypeScript Express API. `server/server.ts` starts the process and `server/app.ts` mounts the routes. Keep request handling in `routes/` and `controllers/`, Zod validation in `schemas/`, and MongoDB connection code in `db/`, relative to `server/`.
 - The root `pnpm-workspace.yaml` and `pnpm-lock.yaml` manage both apps. Commit the root lockfile when dependencies change.
 

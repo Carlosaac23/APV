@@ -3,12 +3,12 @@ import type { ChangeEventHandler } from 'react';
 type InputDivProps = {
   type: string;
   name: string;
-  placeholder: string;
+  placeholder?: string;
   label: string;
   value: string;
   onChange: ChangeEventHandler<HTMLInputElement, HTMLInputElement>;
   autoComplete: string;
-  spellCheck: boolean | undefined;
+  spellCheck?: boolean;
 };
 
 export default function InputDiv({

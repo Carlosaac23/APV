@@ -53,7 +53,7 @@ export default function Form() {
           value={email}
           onChange={e => setEmail(e.target.value)}
           autoComplete='email'
-          spellCheck='false'
+          spellCheck={false}
         />
         <InputDiv
           type='date'

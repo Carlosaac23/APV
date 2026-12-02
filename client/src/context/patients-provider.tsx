@@ -1,14 +1,27 @@
+import type { PropsWithChildren } from 'react';
+
 import { createContext, useState, useEffect, useContext } from 'react';
 import { toast } from 'sonner';
 
+import type { Patient, PatientInput } from '@/types/patient';
+
 import { axiosClient } from '@/config/axios';
 import { useAuth } from '@/context/auth-provider';
+import { getApiErrorMessage } from '@/helpers/get-api-error-message';
 
-const PatientsContext = createContext();
+interface PatientsContextValue {
+  patients: Patient[];
+  patient: Patient | null;
+  savePatient: (patient: PatientInput) => Promise<void>;
+  editPatient: (patient: Patient) => void;
+  deletePatient: (patientId: string) => void;
+}
 
-export function PatientsProvider({ children }) {
-  const [patients, setPatients] = useState([]);
-  const [patient, setPatient] = useState({});
+const PatientsContext = createContext<PatientsContextValue | null>(null);
+
+export function PatientsProvider({ children }: PropsWithChildren) {
+  const [patients, setPatients] = useState<Patient[]>([]);
+  const [patient, setPatient] = useState<Patient | null>(null);
   const { auth } = useAuth();
 
   useEffect(() => {
@@ -25,7 +38,7 @@ export function PatientsProvider({ children }) {
           },
         };
 
-        const { data } = await axiosClient('/patients', config);
+        const { data } = await axiosClient.get<Patient[]>('/patients', config);
         setPatients(data);
       } catch (error) {
         console.error(error);
@@ -35,7 +48,7 @@ export function PatientsProvider({ children }) {
     getPatients();
   }, [auth]);
 
-  async function savePatient(patient) {
+  async function savePatient(patient: PatientInput) {
     const token = localStorage.getItem('apv_token');
     const config = {
       headers: {
@@ -47,16 +60,25 @@ export function PatientsProvider({ children }) {
     // If patient has an ID, it means the patient is being updated
     if (patient.id) {
       try {
-        const { data } = await axiosClient.put(`/patients/${patient.id}`, patient, config);
-
-        const updatedPatients = patients.map(patientState =>
-          patientState._id === patient.id ? { ...patientState, ...data } : patientState
+        const { data, status } = await axiosClient.put<{ msg: string }>(
+          `/patients/${patient.id}`,
+          patient,
+          config
         );
+        if (status !== 201) {
+          toast.error(data.msg || 'Unexpected error');
+          return;
+        }
+        const { id, ...fields } = patient;
 
-        setPatients(updatedPatients);
+        setPatients(current =>
+          current.map(patientState =>
+            patientState._id === id ? { ...patientState, ...fields } : patientState
+          )
+        );
         toast.success(data?.msg);
       } catch (error) {
-        console.error(error);
+        toast.error(getApiErrorMessage(error));
       }
 
       return;
@@ -64,22 +86,26 @@ export function PatientsProvider({ children }) {
 
     // If not, it means the patient is being added
     try {
-      const { data } = await axiosClient.post('/patients', patient, config);
+      const { data } = await axiosClient.post<{ msg: string; patient: Patient }>(
+        '/patients',
+        patient,
+        config
+      );
 
-      setPatients([data.patient, ...patients]);
+      setPatients(current => [data.patient, ...current]);
       toast.success(data?.msg);
     } catch (error) {
-      console.error(error);
+      toast.error(getApiErrorMessage(error));
     }
   }
 
-  function editPatient(patient) {
+  function editPatient(patient: Patient) {
     setPatient(patient);
   }
 
   <div className='bg-sky-50'></div>;
 
-  function deletePatient(patientId) {
+  function deletePatient(patientId: string) {
     toast.info('Are you sure you want to delete this patient?', {
       actionButtonStyle: {
         backgroundColor: 'oklch(70.4% 0.191 22.216)',
@@ -105,7 +131,7 @@ export function PatientsProvider({ children }) {
     });
   }
 
-  async function confirmDelete(patientId) {
+  async function confirmDelete(patientId: string) {
     try {
       const token = localStorage.getItem('apv_token');
       const config = {
@@ -117,11 +143,10 @@ export function PatientsProvider({ children }) {
 
       const { data } = await axiosClient.delete(`/patients/${patientId}`, config);
 
-      const updatedPatients = patients.filter(patientState => patientState._id !== patientId);
-      setPatients(updatedPatients);
+      setPatients(current => current.filter(patientState => patientState._id !== patientId));
       return toast.success(data?.msg);
     } catch (error) {
-      console.error(error);
+      toast.error(getApiErrorMessage(error));
     }
   }
 
@@ -135,5 +160,9 @@ export function PatientsProvider({ children }) {
 }
 
 export function usePatients() {
-  return useContext(PatientsContext);
+  const context = useContext(PatientsContext);
+  if (!context) {
+    throw new Error('usePatients must be used within PatientsProvider');
+  }
+  return context;
 }

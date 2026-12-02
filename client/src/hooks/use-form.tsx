@@ -1,10 +1,12 @@
+import type { SubmitEvent } from 'react';
+
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
 import { usePatients } from '@/context/patients-provider';
 
 export function useForm() {
-  const [id, setId] = useState(null);
+  const [id, setId] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [owner, setOwner] = useState('');
   const [email, setEmail] = useState('');
@@ -19,12 +21,12 @@ export function useForm() {
       setName(patient.name);
       setOwner(patient.owner);
       setEmail(patient.email);
-      setDischarged(patient.discharged);
+      setDischarged(patient.discharged.slice(0, 10));
       setSymptoms(patient.symptoms);
     }
   }, [patient]);
 
-  function handleSubmit(e) {
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (name === '' || owner === '' || email === '' || discharged === '' || symptoms === '') {
@@ -32,7 +34,12 @@ export function useForm() {
       return;
     }
 
-    savePatient({ id, name, owner, email, discharged, symptoms });
+    const savedDischarged =
+      patient && id === patient._id && discharged === patient.discharged.slice(0, 10)
+        ? patient.discharged
+        : discharged;
+
+    savePatient({ id, name, owner, email, discharged: savedDischarged, symptoms });
 
     setId(null);
     setName('');

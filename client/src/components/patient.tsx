@@ -1,17 +1,10 @@
+import type { Patient as PatientData } from '@/types/patient';
+
 import { usePatients } from '@/context/patients-provider';
 import { formatDate } from '@/helpers/format-date';
 
-interface Patient {
-  _id: string;
-  name: string;
-  owner: string;
-  email: string;
-  discharged: boolean;
-  symptoms: string;
-}
-
 interface PatientProps {
-  patient: Patient;
+  patient: PatientData;
 }
 
 export default function Patient({ patient }: PatientProps) {

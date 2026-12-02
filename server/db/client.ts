@@ -1,6 +1,8 @@
 import { MongoClient } from 'mongodb';
 
-export const client = new MongoClient(process.env.MONGO_URI!);
+import { env } from '../config/env.js';
+
+export const client = new MongoClient(env.MONGO_URI);
 
 let connectionPromise: Promise<MongoClient> | null = null;
 export async function connectDB() {

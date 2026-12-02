@@ -1,0 +1,82 @@
+name: Deploy APV
+
+on:
+  workflow_run:
+    workflows: ["Lint and format"]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: apv-production
+  cancel-in-progress: false
+
+jobs:
+  deploy_server:
+    name: Deploy backend to Render
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Trigger Render and wait until live
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: ${{ vars.RENDER_SERVICE_ID }}
+          RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          response=$(curl --fail-with-body --silent --show-error --max-time 30 \
+            --request POST --url-query "ref=$RELEASE_SHA" "$RENDER_DEPLOY_HOOK")
+
+          if ! deploy_id=$(jq -er '.deploy.id // empty' <<< "$response"); then
+            echo "::error::Render did not return a deploy ID. Check for an ongoing deploy."
+            exit 1
+          fi
+
+          for attempt in $(seq 1 60); do
+            result=$(curl --fail-with-body --silent --show-error --max-time 15 \
+              --header "Authorization: Bearer $RENDER_API_KEY" \
+              "https://api.render.com/v1/services/$RENDER_SERVICE_ID/deploys/$deploy_id")
+
+            status=$(jq -er '.status' <<< "$result")
+            echo "Render deploy status: $status"
+
+            case "$status" in
+              live)
+                jq -e --arg sha "$RELEASE_SHA" '.commit.id == $sha' <<< "$result" > /dev/null
+                exit 0
+                ;;
+              created|queued|build_in_progress|pre_deploy_in_progress|update_in_progress)
+                sleep 15
+                ;;
+              *)
+                echo "::error::Render did not go live. Final status: $status"
+                exit 1
+                ;;
+            esac
+          done
+
+          echo "::error::Timed out waiting for Render to go live."
+          exit 1
+
+  deploy_client:
+    name: Deploy frontend to Cloudflare
+    needs: deploy_server
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Trigger the Cloudflare Workers build
+        env:
+          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          response=$(curl --fail-with-body --silent --show-error --max-time 30 \
+            --request POST "$CLOUDFLARE_DEPLOY_HOOK")
+
+          build_id=$(jq -er 'select(.success == true) | .result.build_uuid // empty' <<< "$response")
+          echo "Cloudflare build started: $build_id"

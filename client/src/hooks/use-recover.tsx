@@ -3,7 +3,7 @@ import type { ChangeEvent, SubmitEvent } from 'react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-import { axiosClient } from '@/config/axios';
+import { apiRequest } from '@/config/api';
 import { getApiErrorMessage } from '@/helpers/get-api-error-message';
 
 export function useRecover() {
@@ -22,7 +22,10 @@ export function useRecover() {
     }
 
     try {
-      const { data } = await axiosClient.post('/veterinarians/forgot-password', { email });
+      const { data } = await apiRequest<{ msg: string }>('/veterinarians/forgot-password', {
+        method: 'POST',
+        body: { email },
+      });
 
       setEmail('');
 

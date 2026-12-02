@@ -3,7 +3,7 @@ import type { ChangeEvent, SubmitEvent } from 'react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-import { axiosClient } from '@/config/axios';
+import { apiRequest } from '@/config/api';
 import { getApiErrorMessage } from '@/helpers/get-api-error-message';
 
 export function useRegister() {
@@ -47,10 +47,9 @@ export function useRegister() {
     }
 
     try {
-      const { data } = await axiosClient.post('/veterinarians', {
-        name,
-        email,
-        password,
+      const { data } = await apiRequest<{ msg: string }>('/veterinarians', {
+        method: 'POST',
+        body: { name, email, password },
       });
 
       setName('');

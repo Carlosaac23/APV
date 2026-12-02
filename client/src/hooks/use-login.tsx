@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
-import { axiosClient } from '@/config/axios';
+import { apiRequest } from '@/config/api';
 import { useAuth } from '@/context/auth-provider';
 import { getApiErrorMessage } from '@/helpers/get-api-error-message';
 
@@ -27,9 +27,9 @@ export function useLogin() {
     }
 
     try {
-      const { data } = await axiosClient.post('/veterinarians/login', {
-        email,
-        password,
+      const { data } = await apiRequest<{ token: string }>('/veterinarians/login', {
+        method: 'POST',
+        body: { email, password },
       });
 
       localStorage.setItem('apv_token', data.token);

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 
-import { axiosClient } from '@/config/axios';
+import { apiRequest } from '@/config/api';
 import { getApiErrorMessage } from '@/helpers/get-api-error-message';
 
 export function useReset() {
@@ -16,7 +16,7 @@ export function useReset() {
   useEffect(() => {
     async function verifyToken() {
       try {
-        await axiosClient(`/veterinarians/forgot-password/${token}`);
+        await apiRequest<{ msg: string }>(`/veterinarians/forgot-password/${token}`);
         toast.success('Enter your new password');
         setValidToken(true);
       } catch (error) {
@@ -38,7 +38,10 @@ export function useReset() {
 
     try {
       const URL = `/veterinarians/forgot-password/${token}`;
-      const { data } = await axiosClient.post(URL, { password });
+      const { data } = await apiRequest<{ msg: string }>(URL, {
+        method: 'POST',
+        body: { password },
+      });
 
       toast.success(data?.msg);
       setPassword('');

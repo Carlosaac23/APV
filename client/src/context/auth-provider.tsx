@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 
 import type { PasswordInput, ProfileInput, VeterinarianProfile } from '@/types/auth';
 
-import { axiosClient } from '@/config/axios';
+import { apiRequest } from '@/config/api';
 import { getApiErrorMessage } from '@/helpers/get-api-error-message';
 
 interface AuthContextValue {
@@ -34,15 +34,8 @@ export function AuthProvider({ children }: PropsWithChildren) {
       return;
     }
 
-    const config = {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-    };
-
     try {
-      const { data } = await axiosClient.get<VeterinarianProfile>('/veterinarians/profile', config);
+      const { data } = await apiRequest<VeterinarianProfile>('/veterinarians/profile', { token });
       setAuth(data);
     } catch (error) {
       toast.error(getApiErrorMessage(error));
@@ -70,16 +63,13 @@ export function AuthProvider({ children }: PropsWithChildren) {
       return;
     }
 
-    const config = {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-    };
-
     try {
       const URL = `/veterinarians/profile/${auth._id}`;
-      const { data } = await axiosClient.put(URL, profileData, config);
+      const { data } = await apiRequest<{ msg: string }>(URL, {
+        method: 'PUT',
+        body: profileData,
+        token,
+      });
 
       toast.success(data.msg);
     } catch (error) {
@@ -96,16 +86,13 @@ export function AuthProvider({ children }: PropsWithChildren) {
       return;
     }
 
-    const config = {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-    };
-
     try {
       const URL = '/veterinarians/update-password';
-      const { data } = await axiosClient.put(URL, passwordData, config);
+      const { data } = await apiRequest<{ msg: string }>(URL, {
+        method: 'PUT',
+        body: passwordData,
+        token,
+      });
 
       toast.success(data?.msg);
     } catch (error) {

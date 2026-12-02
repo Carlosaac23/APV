@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 
-import { axiosClient } from '@/config/axios';
+import { apiRequest } from '@/config/api';
 import { getApiErrorMessage } from '@/helpers/get-api-error-message';
 
 export function useConfirm() {
@@ -14,7 +14,7 @@ export function useConfirm() {
     async function confirmAccount() {
       try {
         const URL = `/veterinarians/confirm/${token}`;
-        const { data } = await axiosClient(URL);
+        const { data } = await apiRequest<{ msg: string }>(URL);
 
         setAccountConfirmed(true);
         toast.success(data?.msg);

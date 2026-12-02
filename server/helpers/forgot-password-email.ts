@@ -1,17 +1,17 @@
-import type { Options } from 'nodemailer/lib/smtp-transport/index.js';
-
 import nodemailer from 'nodemailer';
 
 import type { VeterinarianEmail } from '../schemas/veterinarian-schema.js';
+
+import { env } from '../config/env.js';
 export async function forgotPasswordEmail(data: VeterinarianEmail) {
   const transporter = nodemailer.createTransport({
-    host: process.env.EMAIL_HOST,
-    port: process.env.EMAIL_PORT,
+    ...(env.EMAIL_HOST !== undefined ? { host: env.EMAIL_HOST } : {}),
+    ...(env.EMAIL_PORT !== undefined ? { port: env.EMAIL_PORT } : {}),
     auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASSWORD,
+      ...(env.EMAIL_USER !== undefined ? { user: env.EMAIL_USER } : {}),
+      ...(env.EMAIL_PASSWORD !== undefined ? { pass: env.EMAIL_PASSWORD } : {}),
     },
-  } as Options);
+  });
 
   const { name, email, token } = data;
 
@@ -22,7 +22,7 @@ export async function forgotPasswordEmail(data: VeterinarianEmail) {
     text: 'Reset your password',
     html: `<p>Hi ${name}, you've requested reset your password.</p>
       <p>Follow next link to reset your password:</p>
-      <a href="${process.env.FRONTEND_URL}/forgot-password/${token}">Reset your password</a>
+      <a href="${env.FRONTEND_URL}/forgot-password/${token}">Reset your password</a>
       <p>If you didn't create the account, ignore this message.</p>
       `,
   });

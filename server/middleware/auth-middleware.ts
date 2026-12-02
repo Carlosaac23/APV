@@ -3,6 +3,7 @@ import type { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { ObjectId } from 'mongodb';
 
+import { env } from '../config/env.js';
 import { client } from '../db/client.js';
 
 export async function checkAuth(req: Request, res: Response, next: NextFunction) {
@@ -10,7 +11,7 @@ export async function checkAuth(req: Request, res: Response, next: NextFunction)
   if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
     try {
       token = req.headers.authorization.split(' ')[1];
-      const tokenDecoded = jwt.verify(token!, process.env.JWT_SECRET!);
+      const tokenDecoded = jwt.verify(token!, env.JWT_SECRET);
 
       if (typeof tokenDecoded === 'string') {
         return res.status(403).json({ msg: 'Invalid token.' });

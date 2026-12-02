@@ -10,7 +10,12 @@ import Header from '@/components/header';
 import { AuthProvider } from '@/context/auth-provider';
 import { PatientsProvider } from '@/context/patients-provider';
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root');
+if (!root) {
+  throw new Error('Root element not found');
+}
+
+createRoot(root).render(
   <StrictMode>
     <AuthProvider>
       <PatientsProvider>

@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 
 import { axiosClient } from '@/config/axios';
+import { getApiErrorMessage } from '@/helpers/get-api-error-message';
 
 export function useConfirm() {
   const [accountConfirmed, setAccountConfirmed] = useState(false);
@@ -18,7 +19,7 @@ export function useConfirm() {
         setAccountConfirmed(true);
         toast.success(data?.msg);
       } catch (error) {
-        toast.error(error?.response?.data?.msg || 'Unexpected error');
+        toast.error(getApiErrorMessage(error));
       }
     }
 

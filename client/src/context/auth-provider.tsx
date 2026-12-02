@@ -1,19 +1,35 @@
+import type { Dispatch, PropsWithChildren, SetStateAction } from 'react';
+
 import { useState, createContext, useEffect, useContext } from 'react';
 import { toast } from 'sonner';
 
+import type { PasswordInput, ProfileInput, VeterinarianProfile } from '@/types/auth';
+
 import { axiosClient } from '@/config/axios';
+import { getApiErrorMessage } from '@/helpers/get-api-error-message';
 
-const AuthContext = createContext();
+interface AuthContextValue {
+  auth: VeterinarianProfile | null;
+  setAuth: Dispatch<SetStateAction<VeterinarianProfile | null>>;
+  loading: boolean;
+  setLoading: Dispatch<SetStateAction<boolean>>;
+  authUser: () => Promise<void>;
+  logout: () => void;
+  updateProfile: (profileData: ProfileInput) => Promise<void>;
+  savePassword: (passwordData: PasswordInput) => Promise<void>;
+}
 
-export function AuthProvider({ children }) {
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+export function AuthProvider({ children }: PropsWithChildren) {
   const [loading, setLoading] = useState(true);
-  const [auth, setAuth] = useState({});
+  const [auth, setAuth] = useState<VeterinarianProfile | null>(null);
 
   async function authUser() {
     const token = localStorage.getItem('apv_token');
 
     if (!token) {
-      setAuth({});
+      setAuth(null);
       setLoading(false);
       return;
     }
@@ -26,11 +42,11 @@ export function AuthProvider({ children }) {
     };
 
     try {
-      const { data } = await axiosClient('/veterinarians/profile', config);
+      const { data } = await axiosClient.get<VeterinarianProfile>('/veterinarians/profile', config);
       setAuth(data);
     } catch (error) {
-      toast.error(error?.response?.data?.msg);
-      setAuth({});
+      toast.error(getApiErrorMessage(error));
+      setAuth(null);
     } finally {
       setLoading(false);
     }
@@ -42,14 +58,14 @@ export function AuthProvider({ children }) {
 
   function logout() {
     localStorage.removeItem('apv_token');
-    setAuth({});
+    setAuth(null);
   }
 
-  async function updateProfile(profileData) {
+  async function updateProfile(profileData: ProfileInput) {
     const token = localStorage.getItem('apv_token');
 
-    if (!token) {
-      setAuth({});
+    if (!token || !auth) {
+      setAuth(null);
       setLoading(false);
       return;
     }
@@ -62,20 +78,20 @@ export function AuthProvider({ children }) {
     };
 
     try {
-      const URL = `/veterinarians/profile/${profileData._id}`;
+      const URL = `/veterinarians/profile/${auth._id}`;
       const { data } = await axiosClient.put(URL, profileData, config);
 
       toast.success(data.msg);
     } catch (error) {
-      toast.error(error.response?.data?.msg);
+      toast.error(getApiErrorMessage(error));
     }
   }
 
-  async function savePassword(passwordData) {
+  async function savePassword(passwordData: PasswordInput) {
     const token = localStorage.getItem('apv_token');
 
     if (!token) {
-      setAuth({});
+      setAuth(null);
       setLoading(false);
       return;
     }
@@ -93,7 +109,7 @@ export function AuthProvider({ children }) {
 
       toast.success(data?.msg);
     } catch (error) {
-      toast.error(error.response?.data?.msg);
+      toast.error(getApiErrorMessage(error));
     }
   }
 
@@ -116,5 +132,9 @@ export function AuthProvider({ children }) {
 }
 
 export function useAuth() {
-  return useContext(AuthContext);
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth must be used within AuthProvider');
+  }
+  return context;
 }

@@ -59,7 +59,8 @@ export default function Header() {
               >
                 Profile
               </Link>
-              <Link
+              <button
+                type='button'
                 className='rounded-sm bg-sky-400 px-6 py-2 text-white shadow-md md:bg-white md:text-sky-400 md:hover:bg-neutral-100'
                 onClick={() => {
                   closeMenu();
@@ -67,7 +68,7 @@ export default function Header() {
                 }}
               >
                 Log Out
-              </Link>
+              </button>
             </>
           ) : (
             <>

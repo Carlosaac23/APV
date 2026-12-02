@@ -1,8 +1,11 @@
+import type { SubmitEvent } from 'react';
+
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 
 import { axiosClient } from '@/config/axios';
+import { getApiErrorMessage } from '@/helpers/get-api-error-message';
 
 export function useReset() {
   const { token } = useParams();
@@ -25,7 +28,7 @@ export function useReset() {
     verifyToken();
   }, []);
 
-  async function handleSubmit(e) {
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (password.length < 6) {
@@ -41,7 +44,7 @@ export function useReset() {
       setPassword('');
       setModifiedPassword(true);
     } catch (error) {
-      toast.error(error?.response?.data?.msg || 'Unexpected error');
+      toast.error(getApiErrorMessage(error));
     }
   }
 

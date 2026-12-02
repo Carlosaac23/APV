@@ -1,7 +1,10 @@
+import type { ChangeEvent, SubmitEvent } from 'react';
+
 import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { axiosClient } from '@/config/axios';
+import { getApiErrorMessage } from '@/helpers/get-api-error-message';
 
 export function useRegister() {
   const [name, setName] = useState('');
@@ -9,23 +12,23 @@ export function useRegister() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
-  const handleNameChange = e => {
+  const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
     setName(e.target.value);
   };
 
-  const handleEmailChange = e => {
+  const handleEmailChange = (e: ChangeEvent<HTMLInputElement>) => {
     setEmail(e.target.value);
   };
 
-  const handlePasswordChange = e => {
+  const handlePasswordChange = (e: ChangeEvent<HTMLInputElement>) => {
     setPassword(e.target.value);
   };
 
-  const handleConfirmPasswordChange = e => {
+  const handleConfirmPasswordChange = (e: ChangeEvent<HTMLInputElement>) => {
     setConfirmPassword(e.target.value);
   };
 
-  const handleSubmit = async e => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if ([name, email, password, confirmPassword].includes('')) {
@@ -57,7 +60,7 @@ export function useRegister() {
 
       toast.success(data?.msg);
     } catch (error) {
-      toast.error(error?.response?.data?.msg || 'Unexpected error');
+      toast.error(getApiErrorMessage(error));
     }
   };
 

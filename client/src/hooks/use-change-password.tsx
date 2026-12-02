@@ -1,3 +1,5 @@
+import type { SubmitEvent } from 'react';
+
 import { useState } from 'react';
 import { toast } from 'sonner';
 
@@ -10,7 +12,7 @@ export function useChangePassword() {
   });
   const { savePassword } = useAuth();
 
-  async function handleSubmit(e) {
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (Object.values(password).some(field => field === '')) {
@@ -18,7 +20,7 @@ export function useChangePassword() {
       return;
     }
 
-    if (password.new_password < 6) {
+    if (password.new_password.length < 6) {
       toast.warning('Password must be at least 6 characters long');
       return;
     }

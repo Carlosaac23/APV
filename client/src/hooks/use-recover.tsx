@@ -1,16 +1,19 @@
+import type { ChangeEvent, SubmitEvent } from 'react';
+
 import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { axiosClient } from '@/config/axios';
+import { getApiErrorMessage } from '@/helpers/get-api-error-message';
 
 export function useRecover() {
   const [email, setEmail] = useState('');
 
-  const handleEmailChange = e => {
+  const handleEmailChange = (e: ChangeEvent<HTMLInputElement>) => {
     setEmail(e.target.value);
   };
 
-  const handleSubmit = async e => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (email === '') {
@@ -25,7 +28,7 @@ export function useRecover() {
 
       toast.success(data?.msg);
     } catch (error) {
-      toast.error(error?.response?.data?.msg || 'Unexpected error');
+      toast.error(getApiErrorMessage(error));
     }
   };
 

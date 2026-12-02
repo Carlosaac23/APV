@@ -1,9 +1,12 @@
+import type { SubmitEvent } from 'react';
+
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
 import { axiosClient } from '@/config/axios';
 import { useAuth } from '@/context/auth-provider';
+import { getApiErrorMessage } from '@/helpers/get-api-error-message';
 
 export function useLogin() {
   const [email, setEmail] = useState('');
@@ -11,7 +14,7 @@ export function useLogin() {
   const navigate = useNavigate();
   const { authUser, setLoading } = useAuth();
 
-  async function handleSubmit(e) {
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (email === '') {
@@ -34,7 +37,7 @@ export function useLogin() {
       await authUser();
       navigate('/admin');
     } catch (error) {
-      toast.error(error?.response?.data?.msg);
+      toast.error(getApiErrorMessage(error));
       setLoading(false);
     }
   }

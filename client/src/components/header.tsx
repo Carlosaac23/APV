@@ -18,8 +18,14 @@ export default function Header() {
 
   return (
     <header className='flex items-center justify-between bg-sky-500 px-10 py-4 text-white'>
-      <Link to={auth?._id ? '/admin' : '/'}>
-        <h1 className='logo'>APV</h1>
+      <Link className='inline-flex rounded-lg bg-white p-2' to={auth?._id ? '/admin' : '/'}>
+        <img
+          className='h-10 w-auto md:h-12'
+          src='/APV-full-logo.svg'
+          alt='APV'
+          width={1120}
+          height={400}
+        />
       </Link>
 
       <button

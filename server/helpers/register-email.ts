@@ -1,22 +1,11 @@
-import nodemailer from 'nodemailer';
-
 import type { VeterinarianEmail } from '../schemas/veterinarian-schema.js';
 
 import { env } from '../config/env.js';
+import { sendEmail } from './mailer.js';
 export async function registerEmail(data: VeterinarianEmail) {
-  const transporter = nodemailer.createTransport({
-    ...(env.EMAIL_HOST !== undefined ? { host: env.EMAIL_HOST } : {}),
-    ...(env.EMAIL_PORT !== undefined ? { port: env.EMAIL_PORT } : {}),
-    auth: {
-      ...(env.EMAIL_USER !== undefined ? { user: env.EMAIL_USER } : {}),
-      ...(env.EMAIL_PASSWORD !== undefined ? { pass: env.EMAIL_PASSWORD } : {}),
-    },
-  });
-
   const { name, email, token } = data;
 
-  const info = await transporter.sendMail({
-    from: 'APV',
+  await sendEmail({
     to: email,
     subject: 'Confirm your account',
     text: 'Confirm your account',
@@ -26,6 +15,4 @@ export async function registerEmail(data: VeterinarianEmail) {
       <p>If you didn't create the account, ignore this message.</p>
       `,
   });
-
-  console.log('Mensaje enviado: %s', info.messageId);
 }

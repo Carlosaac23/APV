@@ -1,4 +1,11 @@
-# APV | Veterinary Patient Management
+<!-- markdownlint-disable MD033 MD041 -->
+<p align="center">
+   <img src="./client/public/favicon.svg" alt="APV Logo" width="150" />
+</p>
+
+<h1 align="center">APV | Veterinary Patient Management</h1>
+
+<!-- markdownlint-enable MD033 MD041 -->
 
 APV is a web app that helps veterinarians manage their patients in one place. Veterinarians can create, view, edit, and delete patient records from a private dashboard. Each record stores the pet's name, the owner's name and email address, the discharge date, and notes about symptoms.
 

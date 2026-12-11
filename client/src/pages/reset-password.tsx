@@ -1,67 +1,67 @@
-import { Eye, EyeClosed } from 'lucide-react';
-import { Link } from 'react-router-dom';
-
+import { AccountFormLayout } from '@/components/account-form-layout';
+import { FormField } from '@/components/form-field';
+import { PageLink as Link } from '@/components/page-link';
+import { SubmitButton } from '@/components/submit-button';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
 import { useReset } from '@/hooks/use-reset';
-import { useVisibility } from '@/hooks/use-visibility';
 
 export default function ResetPassword() {
-  const { toggleVisibility, changeVisibility } = useVisibility();
-  const { password, setPassword, validToken, modifiedPassword, handleSubmit } = useReset();
-
+  const { form, handleSubmit, status } = useReset();
   return (
-    <section className='mt-10'>
-      <div>
-        <h1 className='mx-6 text-center text-3xl font-black text-sky-400 capitalize md:text-5xl lg:text-6xl'>
-          Reset your <span className='text-sky-950'>password</span>
-        </h1>
-      </div>
-      {validToken && (
-        <div className='mx-auto mt-10 max-w-150 rounded-xl border border-gray-200 bg-white p-6 shadow-sm max-sm:mx-6 lg:mt-15'>
-          <form onSubmit={handleSubmit}>
-            <div className='relative my-5'>
-              <label
-                className='mb-3 block text-xl font-bold text-sky-800 uppercase'
-                htmlFor='password'
-              >
-                Password
-              </label>
-              <input
-                className='w-full rounded-xl border border-gray-200 bg-gray-50 p-3 shadow-xs placeholder:text-sm placeholder:text-gray-500 focus:outline-2 focus:outline-offset-2 focus:outline-sky-300 focus:outline-solid'
-                type={toggleVisibility}
-                name='password'
-                id='password'
-                placeholder='Enter your new password'
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-              />
-              <div className='absolute top-1/2 right-3 cursor-pointer rounded-full p-2 hover:bg-neutral-200'>
-                {toggleVisibility === 'password' ? (
-                  <EyeClosed onClick={changeVisibility} />
-                ) : (
-                  <Eye onClick={changeVisibility} />
-                )}
-              </div>
-            </div>
-            <button
-              className='mt-2 w-full rounded-xl bg-sky-400 px-10 py-3 font-bold text-sky-50 uppercase shadow-sm transition-transform duration-150 ease-out hover:cursor-pointer focus:outline-2 focus:outline-offset-2 focus:outline-sky-300 focus:outline-solid active:scale-97 md:w-auto'
-              type='submit'
-            >
-              Reset password
-            </button>
-          </form>
-
-          {modifiedPassword && (
-            <nav className='mt-10 lg:flex lg:justify-between'>
-              <Link
-                className='my-4 block text-center text-sm text-gray-500 hover:underline hover:underline-offset-2'
-                to='/login'
-              >
-                Log in
-              </Link>
-            </nav>
-          )}
+    <AccountFormLayout title='Reset your password' links={false}>
+      {status === 'loading' && (
+        <div role='status' className='flex items-center gap-2'>
+          <Spinner />
+          Checking your link…
         </div>
       )}
-    </section>
+      {status === 'invalid' && (
+        <Alert variant='destructive'>
+          <AlertDescription>
+            This link is invalid or has expired. Request a new password reset.
+          </AlertDescription>
+        </Alert>
+      )}
+      {status === 'complete' && (
+        <Alert>
+          <AlertDescription>Your password has been updated.</AlertDescription>
+        </Alert>
+      )}
+      {status === 'valid' && (
+        <form noValidate onSubmit={handleSubmit} aria-busy={form.formState.isSubmitting}>
+          <fieldset disabled={form.formState.isSubmitting} className='space-y-6'>
+            <FormField
+              control={form.control}
+              name='password'
+              label='Password'
+              description='Use at least 6 characters.'
+              type='password'
+              autoComplete='new-password'
+            />
+            <FormField
+              control={form.control}
+              name='confirmPassword'
+              label='Confirm password'
+              description='Enter the same password again.'
+              type='password'
+              autoComplete='new-password'
+            />
+            <SubmitButton pending={form.formState.isSubmitting}>Reset password</SubmitButton>
+          </fieldset>
+        </form>
+      )}
+      {status === 'complete' && (
+        <Button asChild className='mt-6'>
+          <Link to='/login'>Log in</Link>
+        </Button>
+      )}
+      {status === 'invalid' && (
+        <Button asChild className='mt-6'>
+          <Link to='/forgot-password'>Request another link</Link>
+        </Button>
+      )}
+    </AccountFormLayout>
   );
 }

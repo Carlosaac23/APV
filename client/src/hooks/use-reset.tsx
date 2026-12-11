@@ -1,55 +1,49 @@
-import type { SubmitEvent } from 'react';
-
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 
 import { apiRequest } from '@/config/api';
 import { getApiErrorMessage } from '@/helpers/get-api-error-message';
+import { usePasswordConfirmation } from '@/hooks/use-password-confirmation';
+import { resetSchema } from '@/lib/form-schemas';
 
 export function useReset() {
   const { token } = useParams();
-  const [password, setPassword] = useState('');
-  const [validToken, setValidToken] = useState(false);
-  const [modifiedPassword, setModifiedPassword] = useState(false);
-
+  const [status, setStatus] = useState<'loading' | 'valid' | 'invalid' | 'complete'>('loading');
+  const form = useForm({
+    resolver: zodResolver(resetSchema),
+    mode: 'onTouched',
+    defaultValues: { password: '', confirmPassword: '' },
+  });
+  usePasswordConfirmation(form, 'password', 'confirmPassword');
   useEffect(() => {
-    async function verifyToken() {
-      try {
-        await apiRequest<{ msg: string }>(`/veterinarians/forgot-password/${token}`);
-        toast.success('Enter your new password');
-        setValidToken(true);
-      } catch (error) {
-        console.error(error);
-        toast.error('There was an error with the link');
-      }
-    }
-
-    verifyToken();
-  }, []);
-
-  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
-    e.preventDefault();
-
-    if (password.length < 6) {
-      toast.error('Password must be at least 6 characters long');
-      return;
-    }
-
-    try {
-      const URL = `/veterinarians/forgot-password/${token}`;
-      const { data } = await apiRequest<{ msg: string }>(URL, {
-        method: 'POST',
-        body: { password },
+    let active = true;
+    setStatus('loading');
+    apiRequest(`/veterinarians/forgot-password/${token}`)
+      .then(() => {
+        if (active) setStatus('valid');
+      })
+      .catch(() => {
+        if (active) setStatus('invalid');
       });
-
-      toast.success(data?.msg);
-      setPassword('');
-      setModifiedPassword(true);
+    return () => {
+      active = false;
+    };
+  }, [token]);
+  const handleSubmit = form.handleSubmit(async ({ password }) => {
+    try {
+      const { data } = await apiRequest<{ msg: string }>(
+        `/veterinarians/forgot-password/${token}`,
+        { method: 'POST', body: { password } }
+      );
+      toast.success(data.msg);
+      form.reset();
+      setStatus('complete');
     } catch (error) {
       toast.error(getApiErrorMessage(error));
     }
-  }
-
-  return { password, setPassword, validToken, modifiedPassword, handleSubmit };
+  });
+  return { form, handleSubmit, status };
 }

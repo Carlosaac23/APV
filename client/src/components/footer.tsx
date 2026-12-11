@@ -18,7 +18,7 @@ export default function Footer() {
         >
           Carlos Acosta
         </a>{' '}
-        {new Date().getFullYear()} &copy; Rights Reserved
+        {new Date().getFullYear()} &copy; All rights reserved
       </p>
     </footer>
   );

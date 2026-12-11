@@ -1,46 +1,37 @@
-import type { SubmitEvent } from 'react';
-
-import { useState } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
 import { apiRequest } from '@/config/api';
 import { useAuth } from '@/context/auth-provider';
 import { getApiErrorMessage } from '@/helpers/get-api-error-message';
+import { usePageTransition } from '@/hooks/use-page-transition';
+import { loginSchema } from '@/lib/form-schemas';
 
 export function useLogin() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const form = useForm({
+    resolver: zodResolver(loginSchema),
+    mode: 'onTouched',
+    defaultValues: { email: '', password: '' },
+  });
   const navigate = useNavigate();
+  const viewTransition = usePageTransition();
   const { authUser, setLoading } = useAuth();
-
-  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
-    e.preventDefault();
-
-    if (email === '') {
-      toast.error('Email is required');
-      return;
-    }
-    if (password === '') {
-      toast.error('Password is required');
-      return;
-    }
-
+  const handleSubmit = form.handleSubmit(async values => {
     try {
       const { data } = await apiRequest<{ token: string }>('/veterinarians/login', {
         method: 'POST',
-        body: { email, password },
+        body: values,
       });
-
       localStorage.setItem('apv_token', data.token);
       setLoading(true);
       await authUser();
-      navigate('/admin');
+      await navigate('/admin', { viewTransition });
     } catch (error) {
       toast.error(getApiErrorMessage(error));
       setLoading(false);
     }
-  }
-
-  return { email, setEmail, password, setPassword, handleSubmit };
+  });
+  return { form, handleSubmit };
 }

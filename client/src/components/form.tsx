@@ -1,90 +1,65 @@
-import InputDiv from '@/components/input-div';
+import { FormField } from '@/components/form-field';
+import { SubmitButton } from '@/components/submit-button';
+import { Card, CardContent } from '@/components/ui/card';
 import { useForm } from '@/hooks/use-form';
 
 export default function Form() {
-  const {
-    id,
-    name,
-    setName,
-    owner,
-    setOwner,
-    email,
-    setEmail,
-    discharged,
-    setDischarged,
-    symptoms,
-    setSymptoms,
-    handleSubmit,
-  } = useForm();
-
+  const { form, handleSubmit, id, saving } = useForm();
   return (
-    <>
-      <h2 className='my-6 text-center font-bold text-sky-400'>
-        Add your <span className='text-sky-950'>patients</span>
+    <div className='px-6 pb-6'>
+      <h2 className='my-6 text-center text-xl font-bold text-sky-950 md:text-2xl'>
+        {id ? 'Edit patient' : 'Add your patients'}
       </h2>
-
-      <form
-        className='mx-auto max-w-150 rounded-xl border border-neutral-200 bg-white p-6 shadow-sm max-sm:mx-6 md:mx-6'
-        onSubmit={handleSubmit}
-      >
-        <InputDiv
-          type='text'
-          name='name'
-          placeholder='Hook...'
-          label='Pet Name'
-          value={name}
-          onChange={e => setName(e.target.value)}
-          autoComplete='off'
-        />
-        <InputDiv
-          type='text'
-          name='owner'
-          placeholder='John Doe...'
-          label='Pet Owner'
-          value={owner}
-          onChange={e => setOwner(e.target.value)}
-          autoComplete='name'
-        />
-        <InputDiv
-          type='email'
-          name='email'
-          placeholder='johndoe@hotmail.com...'
-          label='Owner Email'
-          value={email}
-          onChange={e => setEmail(e.target.value)}
-          autoComplete='email'
-          spellCheck={false}
-        />
-        <InputDiv
-          type='date'
-          name='discharged'
-          label='Discharged Date'
-          value={discharged}
-          onChange={e => setDischarged(e.target.value)}
-          autoComplete='off'
-        />
-        <div className='mb-5'>
-          <label className='mb-2 block text-lg font-bold text-sky-800 uppercase' htmlFor='symptoms'>
-            Pet Symptoms
-          </label>
-          <textarea
-            className='w-full resize-none rounded-xl border border-gray-200 bg-gray-50 p-3 shadow-xs placeholder:text-sm placeholder:text-gray-500 focus:outline-2 focus:outline-offset-2 focus:outline-sky-300 focus:outline-solid'
-            name='symptoms'
-            id='symptoms'
-            placeholder="Don't want to eat..."
-            value={symptoms}
-            onChange={e => setSymptoms(e.target.value)}
-            autoComplete='off'
-          ></textarea>
-        </div>
-
-        <button
-          className='mt-2 w-full rounded-xl bg-sky-400 px-10 py-3 font-bold text-sky-50 uppercase shadow-sm transition-all duration-150 ease-out hover:cursor-pointer hover:opacity-70 focus:outline-2 focus:outline-offset-2 focus:outline-sky-300 focus:outline-solid active:scale-97 md:w-auto'
-          type='submit'
-        >
-          {id ? 'Save Patient' : 'Add Patient'}
-        </button>
-      </form>
-    </>
+      <Card className='mx-auto max-w-xl'>
+        <CardContent>
+          <form
+            noValidate
+            onSubmit={handleSubmit}
+            aria-busy={form.formState.isSubmitting || saving}
+          >
+            <fieldset disabled={form.formState.isSubmitting || saving} className='space-y-6'>
+              <FormField
+                control={form.control}
+                name='name'
+                label='Pet name'
+                description='For example, Luna.'
+              />
+              <FormField
+                control={form.control}
+                name='owner'
+                label='Pet owner'
+                description='For example, Carlos Acosta.'
+                autoComplete='name'
+              />
+              <FormField
+                control={form.control}
+                name='email'
+                label='Email'
+                description='For example, carlos@example.com.'
+                type='email'
+                autoComplete='email'
+              />
+              <FormField
+                control={form.control}
+                name='discharged'
+                label='Discharge date'
+                description='Choose the discharge date for this patient.'
+                type='date'
+              />
+              <FormField
+                control={form.control}
+                name='symptoms'
+                label='Pet symptoms'
+                description='For example, loss of appetite for two days.'
+                multiline
+              />
+              <SubmitButton pending={form.formState.isSubmitting || saving}>
+                {id ? 'Save patient' : 'Add patient'}
+              </SubmitButton>
+            </fieldset>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

@@ -1,36 +1,28 @@
-import type { SubmitEvent } from 'react';
-
-import { useEffect, useState } from 'react';
-import { toast } from 'sonner';
-
-import type { ProfileInput } from '@/types/auth';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
 
 import { useAuth } from '@/context/auth-provider';
+import { profileSchema } from '@/lib/form-schemas';
 
 export function useEditProfile() {
-  const [profile, setProfile] = useState<ProfileInput>({ name: '', email: '', phone: '', web: '' });
   const { auth, updateProfile } = useAuth();
-
+  const form = useForm({
+    resolver: zodResolver(profileSchema),
+    mode: 'onTouched',
+    defaultValues: { name: '', email: '', phone: '', web: '' },
+  });
+  const { reset } = form;
   useEffect(() => {
-    setProfile({
+    reset({
       name: auth?.name ?? '',
       email: auth?.email ?? '',
       phone: auth?.phone ?? '',
       web: auth?.web ?? '',
     });
-  }, [auth]);
-
-  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const { name, email } = profile;
-
-    if ([name, email].includes('')) {
-      toast.error('Name and Email fields are required');
-      return;
-    }
-
-    await updateProfile(profile);
-  }
-
-  return { profile, setProfile, handleSubmit };
+  }, [auth, reset]);
+  const handleSubmit = form.handleSubmit(async values => {
+    await updateProfile(values);
+  });
+  return { form, handleSubmit };
 }

@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react';
 
-import { createContext, useState, useEffect, useContext } from 'react';
+import { createContext, useState, useEffect, useContext, useRef } from 'react';
 import { toast } from 'sonner';
 
 import type { Patient, PatientInput } from '@/types/patient';
@@ -12,9 +12,15 @@ import { getApiErrorMessage } from '@/helpers/get-api-error-message';
 interface PatientsContextValue {
   patients: Patient[];
   patient: Patient | null;
-  savePatient: (patient: PatientInput) => Promise<void>;
+  saving: boolean;
+  savePatient: (patient: PatientInput) => Promise<boolean>;
   editPatient: (patient: Patient) => void;
-  deletePatient: (patientId: string) => void;
+  deletePatient: (patientId: string) => Promise<boolean>;
+}
+
+interface PatientSaveOperation {
+  accountId: string;
+  token: string;
 }
 
 const PatientsContext = createContext<PatientsContextValue | null>(null);
@@ -22,121 +28,130 @@ const PatientsContext = createContext<PatientsContextValue | null>(null);
 export function PatientsProvider({ children }: PropsWithChildren) {
   const [patients, setPatients] = useState<Patient[]>([]);
   const [patient, setPatient] = useState<Patient | null>(null);
+  const [pendingSave, setPendingSave] = useState<PatientSaveOperation | null>(null);
+  const saveInFlight = useRef<PatientSaveOperation | null>(null);
   const { auth } = useAuth();
+  const accountId = auth?._id;
+  const activeAccount = useRef(accountId);
+  activeAccount.current = accountId;
+  const saving =
+    pendingSave?.accountId === accountId &&
+    pendingSave?.token === localStorage.getItem('apv_token');
+
+  function isSavingCurrentSession() {
+    return (
+      saveInFlight.current?.accountId === accountId &&
+      saveInFlight.current?.token === localStorage.getItem('apv_token')
+    );
+  }
 
   useEffect(() => {
-    async function getPatients() {
-      try {
-        const token = localStorage.getItem('apv_token');
-
-        if (!token) return;
-
-        const { data } = await apiRequest<Patient[]>('/patients', { token });
-        setPatients(data);
-      } catch (error) {
-        console.error(error);
-      }
-    }
-
-    getPatients();
-  }, [auth]);
-
-  async function savePatient(patient: PatientInput) {
+    let active = true;
+    setPatients([]);
+    setPatient(null);
     const token = localStorage.getItem('apv_token');
+    if (accountId && token) {
+      apiRequest<Patient[]>('/patients', { token })
+        .then(({ data }) => {
+          if (active && activeAccount.current === accountId) setPatients(data);
+        })
+        .catch(error => {
+          if (active) toast.error(getApiErrorMessage(error));
+        });
+    }
+    return () => {
+      active = false;
+    };
+  }, [accountId]);
 
-    // If patient has an ID, it means the patient is being updated
-    if (patient.id) {
-      try {
-        const { data, status } = await apiRequest<{ msg: string }>(`/patients/${patient.id}`, {
+  async function savePatient(input: PatientInput) {
+    const token = localStorage.getItem('apv_token');
+    const savingAccount = accountId;
+    if (!savingAccount || !token || isSavingCurrentSession()) return false;
+    const operation = { accountId: savingAccount, token };
+    saveInFlight.current = operation;
+    setPendingSave(operation);
+    try {
+      if (input.id) {
+        const { data, status } = await apiRequest<{ msg: string }>(`/patients/${input.id}`, {
           method: 'PUT',
-          body: patient,
+          body: input,
           token,
         });
+        if (activeAccount.current !== savingAccount || localStorage.getItem('apv_token') !== token)
+          return false;
         if (status !== 201) {
-          toast.error(data.msg || 'Unexpected error');
-          return;
+          toast.error(data.msg || 'Unable to update the patient.');
+          return false;
         }
-        const { id, ...fields } = patient;
-
+        const { id, ...fields } = input;
         setPatients(current =>
-          current.map(patientState =>
-            patientState._id === id ? { ...patientState, ...fields } : patientState
-          )
+          current.map(item => (item._id === id ? { ...item, ...fields } : item))
         );
-        toast.success(data?.msg);
-      } catch (error) {
+        toast.success(data.msg);
+      } else {
+        const { data } = await apiRequest<{ msg: string; patient: Patient }>('/patients', {
+          method: 'POST',
+          body: input,
+          token,
+        });
+        if (activeAccount.current !== savingAccount || localStorage.getItem('apv_token') !== token)
+          return false;
+        setPatients(current => [data.patient, ...current]);
+        toast.success(data.msg);
+      }
+      setPatient(null);
+      return true;
+    } catch (error) {
+      if (activeAccount.current === savingAccount && localStorage.getItem('apv_token') === token) {
         toast.error(getApiErrorMessage(error));
       }
-
-      return;
-    }
-
-    // If not, it means the patient is being added
-    try {
-      const { data } = await apiRequest<{ msg: string; patient: Patient }>('/patients', {
-        method: 'POST',
-        body: patient,
-        token,
-      });
-
-      setPatients(current => [data.patient, ...current]);
-      toast.success(data?.msg);
-    } catch (error) {
-      toast.error(getApiErrorMessage(error));
+      return false;
+    } finally {
+      if (saveInFlight.current === operation) {
+        saveInFlight.current = null;
+        setPendingSave(current => (current === operation ? null : current));
+      }
     }
   }
 
-  function editPatient(patient: Patient) {
-    setPatient(patient);
+  function editPatient(selected: Patient) {
+    if (!isSavingCurrentSession()) setPatient(selected);
   }
 
-  <div className='bg-sky-50'></div>;
-
-  function deletePatient(patientId: string) {
-    toast.info('Are you sure you want to delete this patient?', {
-      actionButtonStyle: {
-        backgroundColor: 'oklch(70.4% 0.191 22.216)',
-        fontWeight: 'bold',
-      },
-      cancelButtonStyle: {
-        backgroundColor: 'oklch(74.6% 0.16 232.661)',
-        color: 'white',
-        fontWeight: 'bold',
-      },
-      style: {
-        backgroundColor: 'oklch(97.7% 0.013 236.62)',
-        color: 'oklch(74.6% 0.16 232.661)',
-      },
-      action: {
-        label: 'Yes',
-        onClick: () => confirmDelete(patientId),
-      },
-      cancel: {
-        label: 'No',
-        onClick: () => toast.dismiss(),
-      },
-    });
-  }
-
-  async function confirmDelete(patientId: string) {
+  async function deletePatient(patientId: string) {
+    const token = localStorage.getItem('apv_token');
+    const deletingAccount = accountId;
+    if (!deletingAccount || !token || isSavingCurrentSession()) return false;
     try {
-      const token = localStorage.getItem('apv_token');
-
-      const { data } = await apiRequest<{ msg: string }>(`/patients/${patientId}`, {
+      const { data, status } = await apiRequest<{ msg: string }>(`/patients/${patientId}`, {
         method: 'DELETE',
         token,
       });
-
-      setPatients(current => current.filter(patientState => patientState._id !== patientId));
-      return toast.success(data?.msg);
+      if (activeAccount.current !== deletingAccount || localStorage.getItem('apv_token') !== token)
+        return false;
+      if (status !== 201) {
+        toast.error(data.msg || 'Unable to delete the patient.');
+        return false;
+      }
+      setPatients(current => current.filter(item => item._id !== patientId));
+      setPatient(current => (current?._id === patientId ? null : current));
+      toast.success(data.msg);
+      return true;
     } catch (error) {
-      toast.error(getApiErrorMessage(error));
+      if (
+        activeAccount.current === deletingAccount &&
+        localStorage.getItem('apv_token') === token
+      ) {
+        toast.error(getApiErrorMessage(error));
+      }
+      return false;
     }
   }
 
   return (
     <PatientsContext.Provider
-      value={{ patients, savePatient, editPatient, patient, deletePatient }}
+      value={{ patients, patient, saving, savePatient, editPatient, deletePatient }}
     >
       {children}
     </PatientsContext.Provider>
@@ -145,8 +160,6 @@ export function PatientsProvider({ children }: PropsWithChildren) {
 
 export function usePatients() {
   const context = useContext(PatientsContext);
-  if (!context) {
-    throw new Error('usePatients must be used within PatientsProvider');
-  }
+  if (!context) throw new Error('usePatients must be used within PatientsProvider');
   return context;
 }

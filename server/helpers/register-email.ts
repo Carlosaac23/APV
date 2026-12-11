@@ -1,18 +1,20 @@
 import type { VeterinarianEmail } from '../schemas/veterinarian-schema.js';
 
 import { env } from '../config/env.js';
+import { createAccountEmail } from './account-email-template.js';
 import { sendEmail } from './mailer.js';
+
 export async function registerEmail(data: VeterinarianEmail) {
   const { name, email, token } = data;
 
   await sendEmail({
     to: email,
-    subject: 'Confirm your account',
-    text: 'Confirm your account',
-    html: `<p>Hi ${name}, confirm your account in APV.</p>
-      <p>Your account is ready, just have to confirm it in the following link:</p>
-      <a href="${env.FRONTEND_URL}/confirm/${token}">Confirm your account</a>
-      <p>If you didn't create the account, ignore this message.</p>
-      `,
+    ...createAccountEmail({
+      name,
+      action: 'Confirm your account',
+      actionUrl: new URL(`/confirm/${encodeURIComponent(token)}`, env.FRONTEND_URL).href,
+      description: 'Confirm your email address to start managing your veterinary patients in APV.',
+      notice: "If you didn't create an APV account, you can ignore this email.",
+    }),
   });
 }

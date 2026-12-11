@@ -1,23 +1,66 @@
-import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Menu } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
+import { PageLink as Link } from '@/components/page-link';
+import { Button } from '@/components/ui/button';
+import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from '@/components/ui/sheet';
 import { useAuth } from '@/context/auth-provider';
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const { auth, logout } = useAuth();
-
-  function toggleMenu() {
-    setIsOpen(prevState => !prevState);
-  }
-
-  function closeMenu() {
-    setIsOpen(false);
-  }
-
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 768px)');
+    const closeOnDesktop = () => {
+      if (media.matches) setOpen(false);
+    };
+    media.addEventListener('change', closeOnDesktop);
+    return () => media.removeEventListener('change', closeOnDesktop);
+  }, []);
+  const navigation = (
+    <>
+      {auth?._id ? (
+        <>
+          <Link to='/admin' onClick={() => setOpen(false)}>
+            Patients
+          </Link>
+          <Link to='/admin/profile' onClick={() => setOpen(false)}>
+            Profile
+          </Link>
+          <Button
+            type='button'
+            variant='secondary'
+            onClick={() => {
+              setOpen(false);
+              logout();
+            }}
+          >
+            Log out
+          </Button>
+        </>
+      ) : (
+        <>
+          <Link to='/about' onClick={() => setOpen(false)}>
+            About
+          </Link>
+          <Button asChild variant='secondary'>
+            <Link to='/login' onClick={() => setOpen(false)}>
+              Log in
+            </Link>
+          </Button>
+        </>
+      )}
+    </>
+  );
   return (
-    <header className='flex items-center justify-between bg-sky-500 px-10 py-4 text-white'>
+    <header className='flex items-center justify-between bg-sky-500 px-6 py-4 text-white md:px-10'>
       <Link className='inline-flex rounded-lg bg-white p-2' to={auth?._id ? '/admin' : '/'}>
         <img
           className='h-10 w-auto md:h-12'
@@ -27,75 +70,31 @@ export default function Header() {
           height={400}
         />
       </Link>
-
-      <button
-        className='cursor-pointer md:hidden'
-        type='button'
-        onClick={toggleMenu}
-        aria-label='button'
-      >
-        <Menu size={30} />
-      </button>
-
-      <div
-        className={`${isOpen ? 'flex' : 'hidden'} absolute top-0 right-0 bottom-0 left-0 z-10 flex-col items-center justify-center gap-6 bg-white text-black md:static md:flex md:flex-row md:bg-transparent md:text-white`}
-      >
-        <button
-          className='absolute top-8 right-10 cursor-pointer md:hidden'
-          type='button'
-          onClick={toggleMenu}
-          aria-label='button'
-        >
-          <X size={30} />
-        </button>
-        <nav className='flex flex-col items-center gap-16 text-2xl md:flex-row md:gap-6 md:text-base'>
-          {auth?._id ? (
-            <>
-              <Link
-                onClick={closeMenu}
-                className='hover:underline hover:underline-offset-2'
-                to='/admin'
-              >
-                Patients
-              </Link>
-              <Link
-                onClick={closeMenu}
-                className='hover:underline hover:underline-offset-2'
-                to='/admin/profile'
-              >
-                Profile
-              </Link>
-              <button
-                type='button'
-                className='rounded-sm bg-sky-400 px-6 py-2 text-white shadow-md md:bg-white md:text-sky-400 md:hover:bg-neutral-100'
-                onClick={() => {
-                  closeMenu();
-                  logout();
-                }}
-              >
-                Log Out
-              </button>
-            </>
-          ) : (
-            <>
-              <Link
-                onClick={closeMenu}
-                className='hover:underline hover:underline-offset-2'
-                to='/about'
-              >
-                About
-              </Link>
-              <Link
-                onClick={closeMenu}
-                className='rounded-sm bg-sky-400 px-6 py-2 text-white shadow-md md:bg-white md:text-sky-400 md:hover:bg-neutral-100'
-                to='/login'
-              >
-                Log In
-              </Link>
-            </>
-          )}
-        </nav>
-      </div>
+      <nav aria-label='Main' className='hidden items-center gap-6 text-base md:flex'>
+        {navigation}
+      </nav>
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger asChild>
+          <Button
+            type='button'
+            variant='ghost'
+            size='icon'
+            className='md:hidden'
+            aria-label='Open navigation menu'
+          >
+            <Menu />
+          </Button>
+        </SheetTrigger>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>APV</SheetTitle>
+            <SheetDescription>Navigate your account and patient care.</SheetDescription>
+          </SheetHeader>
+          <nav aria-label='Mobile' className='flex flex-col items-start gap-6 px-6 text-base'>
+            {navigation}
+          </nav>
+        </SheetContent>
+      </Sheet>
     </header>
   );
 }

@@ -1,47 +1,91 @@
-import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
 
+import Footer from '@/components/footer';
+import Header from '@/components/header';
+import { Spinner } from '@/components/ui/spinner';
 import AdminLayout from '@/layout/admin-layout';
 import AuthLayout from '@/layout/auth-layout';
-const About = lazy(() => import('@/pages/about'));
-const AdminPatients = lazy(() => import('@/pages/admin-patients'));
-const Login = lazy(() => import('@/pages/login'));
-const ChangeAccountPassword = lazy(() => import('@/pages/change-account-password'));
-const ConfirmAccount = lazy(() => import('@/pages/confirm-account'));
-const EditProfile = lazy(() => import('@/pages/edit-profile'));
-const ForgotPassword = lazy(() => import('@/pages/forgot-password'));
-const Register = lazy(() => import('@/pages/register'));
-const ResetPassword = lazy(() => import('@/pages/reset-password'));
-import { Spinner } from '@/components/ui/spinner';
 import Home from '@/pages/home';
 
-export default function App() {
+function AppShell() {
   return (
-    <Suspense
-      fallback={
-        <div className='fixed inset-0 flex items-center justify-center'>
-          <Spinner className='size-8 text-sky-500' />
-        </div>
-      }
-    >
-      <Routes>
-        <Route path='/' element={<AuthLayout />}>
-          <Route index element={<Home />} />
-          <Route path='login' element={<Login />} />
-          <Route path='confirm/:token' element={<ConfirmAccount />} />
-          <Route path='forgot-password' element={<ForgotPassword />} />
-          <Route path='forgot-password/:token' element={<ResetPassword />} />
-          <Route path='register' element={<Register />} />
-          <Route path='about' element={<About />} />
-        </Route>
-
-        {/* Protected Routes */}
-        <Route path='/admin' element={<AdminLayout />}>
-          <Route index element={<AdminPatients />} />
-          <Route path='profile' element={<EditProfile />} />
-          <Route path='change-password' element={<ChangeAccountPassword />} />
-        </Route>
-      </Routes>
-    </Suspense>
+    <div className='flex min-h-screen flex-col'>
+      <Header />
+      <Outlet />
+      <Footer />
+    </div>
   );
+}
+
+const router = createBrowserRouter([
+  {
+    element: <AppShell />,
+    HydrateFallback: LoadingScreen,
+    children: [
+      {
+        path: '/',
+        element: <AuthLayout />,
+        children: [
+          { index: true, element: <Home /> },
+          {
+            path: 'login',
+            lazy: async () => ({ Component: (await import('@/pages/login')).default }),
+          },
+          {
+            path: 'register',
+            lazy: async () => ({ Component: (await import('@/pages/register')).default }),
+          },
+          {
+            path: 'confirm/:token',
+            lazy: async () => ({ Component: (await import('@/pages/confirm-account')).default }),
+          },
+          {
+            path: 'forgot-password',
+            lazy: async () => ({ Component: (await import('@/pages/forgot-password')).default }),
+          },
+          {
+            path: 'forgot-password/:token',
+            lazy: async () => ({ Component: (await import('@/pages/reset-password')).default }),
+          },
+          {
+            path: 'about',
+            lazy: async () => ({ Component: (await import('@/pages/about')).default }),
+          },
+        ],
+      },
+      {
+        path: '/admin',
+        element: <AdminLayout />,
+        children: [
+          {
+            index: true,
+            lazy: async () => ({ Component: (await import('@/pages/admin-patients')).default }),
+          },
+          {
+            path: 'profile',
+            lazy: async () => ({ Component: (await import('@/pages/edit-profile')).default }),
+          },
+          {
+            path: 'change-password',
+            lazy: async () => ({
+              Component: (await import('@/pages/change-account-password')).default,
+            }),
+          },
+        ],
+      },
+    ],
+  },
+]);
+
+function LoadingScreen() {
+  return (
+    <div role='status' className='flex min-h-screen items-center justify-center'>
+      <Spinner className='size-8 text-sky-500' />
+      <span className='sr-only'>Loading APV</span>
+    </div>
+  );
+}
+
+export default function App() {
+  return <RouterProvider router={router} />;
 }

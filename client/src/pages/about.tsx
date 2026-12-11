@@ -1,6 +1,8 @@
 import { PawPrint } from 'lucide-react';
-import { Link } from 'react-router-dom';
 
+import { PageLink as Link } from '@/components/page-link';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { values, numbers } from '@/helpers/about-arrays';
 import { features } from '@/helpers/home-array';
 
@@ -17,11 +19,11 @@ export default function About() {
               About APV
             </span>
 
-            <h1 className='mt-6 text-4xl font-black tracking-tight md:text-5xl'>
+            <h1 className='mt-6 text-[26px] leading-tight font-black tracking-tight md:text-4xl'>
               A friendlier way to manage veterinary patient care.
             </h1>
 
-            <p className='mt-5 text-lg leading-8 text-slate-300'>
+            <p className='mt-5 text-base leading-7 text-slate-300'>
               APV exists to help veterinary professionals stay organized without adding more stress
               to the day. It brings patient information, treatment notes, and follow-up tracking
               into a workflow that feels lighter and easier to trust.
@@ -42,30 +44,24 @@ export default function About() {
               Built around care, clarity, and confidence
             </span>
 
-            <h2 className='mt-6 max-w-2xl text-3xl font-black tracking-tight text-sky-950 md:text-5xl'>
+            <h2 className='mt-6 max-w-2xl text-xl font-black tracking-tight text-sky-950 md:text-2xl'>
               APV helps clinics spend less energy on administration and more on the animals they
               treat.
             </h2>
 
-            <p className='mt-5 max-w-2xl text-lg leading-8 text-slate-600'>
+            <p className='mt-5 max-w-2xl text-base leading-7 text-slate-600'>
               The project focuses on one simple idea: patient management should feel calm, readable,
               and dependable. When records are clear and easy to update, teams communicate better
               and daily operations run with fewer interruptions.
             </p>
 
             <div className='mt-8 flex flex-col gap-4 sm:flex-row'>
-              <Link
-                className='inline-flex items-center justify-center rounded-2xl bg-sky-500 px-7 py-3 text-base font-semibold text-white shadow-lg shadow-sky-200 transition hover:-translate-y-0.5 hover:bg-sky-600'
-                to='/register'
-              >
-                Start with APV
-              </Link>
-              <Link
-                className='inline-flex items-center justify-center rounded-2xl border border-sky-200 bg-white px-7 py-3 text-base font-semibold text-sky-700 transition hover:border-sky-300 hover:bg-sky-50'
-                to='/login'
-              >
-                Access your account
-              </Link>
+              <Button asChild size='lg'>
+                <Link to='/register'>Start with APV</Link>
+              </Button>
+              <Button asChild size='lg' variant='outline'>
+                <Link to='/login'>Access your account</Link>
+              </Button>
             </div>
           </div>
         </div>
@@ -75,16 +71,16 @@ export default function About() {
             const Icon = value.icon;
 
             return (
-              <article
+              <Card
                 key={value.title}
-                className='rounded-3xl border border-slate-200 bg-slate-50/80 p-6 transition hover:-translate-y-1 hover:bg-white hover:shadow-lg'
+                className='gap-0 rounded-3xl border border-slate-200 bg-slate-50/80 p-6'
               >
                 <div className='inline-flex rounded-2xl bg-sky-100 p-3 text-sky-700'>
                   <Icon className='size-6' />
                 </div>
                 <h3 className='mt-4 text-xl font-bold text-slate-900'>{value.title}</h3>
                 <p className='mt-3 leading-7 text-slate-600'>{value.description}</p>
-              </article>
+              </Card>
             );
           })}
         </div>
@@ -98,7 +94,7 @@ export default function About() {
               <p className='text-sm font-semibold tracking-[0.2em] text-sky-700 uppercase'>
                 What APV stands for
               </p>
-              <h2 className='mt-2 text-2xl font-black text-slate-900 md:text-3xl'>
+              <h2 className='mt-2 text-xl font-black text-slate-900 md:text-2xl'>
                 Better systems support better care.
               </h2>
               <p className='mt-4 max-w-3xl leading-8 text-slate-600'>
@@ -115,7 +111,7 @@ export default function About() {
             const Icon = feature.icon;
 
             return (
-              <article
+              <Card
                 key={feature.title}
                 className='rounded-3xl border border-slate-200 bg-white p-6 shadow-sm'
               >
@@ -124,7 +120,7 @@ export default function About() {
                 </div>
                 <h3 className='mt-4 text-xl font-bold text-slate-900'>{feature.title}</h3>
                 <p className='mt-3 leading-7 text-slate-600'>{feature.description}</p>
-              </article>
+              </Card>
             );
           })}
         </div>

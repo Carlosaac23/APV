@@ -9,21 +9,78 @@ import { forgotPasswordEmail } from '../helpers/forgot-password-email.js';
 import { generateHashPassword } from '../helpers/generate-hash.js';
 import { generateJWT } from '../helpers/generate-jwt.js';
 import { generateToken } from '../helpers/generate-token.js';
+import { EmailDeliveryError } from '../helpers/mailer.js';
 import { registerEmail } from '../helpers/register-email.js';
 import { validateHashedPassword } from '../helpers/validate-password.js';
 
 const veterinarianClient = db.collection('veterinarians');
 
-export async function registerVeterinarian(req: Request, res: Response) {
-  const { name, email } = req.body;
-  const isEmailTaken = await veterinarianClient.findOne({ email });
-
-  if (isEmailTaken) {
-    const error = new Error(`Email "${email}" is already in use.`);
-    return res.status(409).json({ msg: error.message });
+function logRequestError(operation: string, error: unknown) {
+  if (error instanceof EmailDeliveryError) {
+    console.error('Email delivery failed', {
+      operation,
+      provider: error.provider,
+      category: error.category,
+      statusCode: error.statusCode,
+    });
+    return;
   }
 
+  console.error('Account request failed', {
+    operation,
+    category: error instanceof Error ? error.name : 'unknown',
+  });
+}
+
+export async function registerVeterinarian(req: Request, res: Response) {
+  const { name, email } = req.body;
+
   try {
+    const existingVeterinarian = await veterinarianClient.findOne({ email });
+
+    if (existingVeterinarian) {
+      if (
+        existingVeterinarian.confirm ||
+        typeof req.body.password !== 'string' ||
+        !(await validateHashedPassword(req.body.password, existingVeterinarian.password))
+      ) {
+        return res.status(409).json({ msg: `Email "${email}" is already in use.` });
+      }
+
+      let token = existingVeterinarian.token;
+
+      if (!token) {
+        await veterinarianClient.updateOne(
+          {
+            _id: existingVeterinarian._id,
+            confirm: false,
+            $or: [{ token: null }, { token: '' }],
+          },
+          { $set: { token: generateToken() } }
+        );
+
+        const pendingVeterinarian = await veterinarianClient.findOne({
+          _id: existingVeterinarian._id,
+          confirm: false,
+        });
+        token = pendingVeterinarian?.token;
+      }
+
+      if (!token) {
+        return res.status(409).json({ msg: `Email "${email}" is already in use.` });
+      }
+
+      await registerEmail({
+        name: existingVeterinarian.name,
+        email: existingVeterinarian.email,
+        token,
+      });
+
+      return res.status(200).json({
+        msg: 'Confirmation email sent. Please check your email to confirm your account.',
+      });
+    }
+
     const newVet: Veterinarian = {
       name: req.body.name,
       email: req.body.email,
@@ -36,13 +93,19 @@ export async function registerVeterinarian(req: Request, res: Response) {
 
     await veterinarianClient.insertOne(newVet);
 
-    registerEmail({ name, email, token: newVet.token });
+    await registerEmail({ name, email, token: newVet.token });
 
     res.status(201).json({
       msg: 'Account successfully created. Please check your email to confirm your account.',
     });
   } catch (error) {
-    console.error(error);
+    logRequestError('register', error);
+    if (error instanceof EmailDeliveryError) {
+      return res.status(503).json({
+        msg: 'We could not send your confirmation email. Please try registering again.',
+      });
+    }
+    return res.status(500).json({ msg: 'Unable to create your account. Please try again.' });
   }
 }
 
@@ -108,7 +171,7 @@ export async function forgotPassword(req: Request, res: Response) {
   try {
     await veterinarianClient.updateOne({ email }, { $set: { token: newToken } });
 
-    forgotPasswordEmail({
+    await forgotPasswordEmail({
       name: veterinarian.name,
       email,
       token: newToken,
@@ -118,7 +181,13 @@ export async function forgotPassword(req: Request, res: Response) {
       msg: `An email has been sent to "${email}" with instructions to reset your password.`,
     });
   } catch (error) {
-    console.error(error);
+    logRequestError('forgot-password', error);
+    if (error instanceof EmailDeliveryError) {
+      return res.status(503).json({
+        msg: 'We could not send your password reset email. Please try again.',
+      });
+    }
+    return res.status(500).json({ msg: 'Unable to reset your password. Please try again.' });
   }
 }
 

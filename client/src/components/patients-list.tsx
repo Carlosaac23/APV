@@ -8,7 +8,13 @@ export default function PatientsList() {
     <>
       {patients.length ? (
         <>
-          <h2 className='my-6 text-center font-bold text-sky-950'>Patients</h2>
+          <h2
+            id='patients-heading'
+            tabIndex={-1}
+            className='my-6 text-center text-xl font-bold text-sky-950 md:text-2xl'
+          >
+            Patients
+          </h2>
 
           {patients.map(patient => (
             <Patient key={patient._id} patient={patient} />
@@ -16,7 +22,13 @@ export default function PatientsList() {
         </>
       ) : (
         <>
-          <h2 className='text-sly-950 my-6 text-center font-bold'>No Patients Yet</h2>
+          <h2
+            id='patients-heading'
+            tabIndex={-1}
+            className='my-6 text-center text-xl font-bold text-sky-950 md:text-2xl'
+          >
+            No Patients Yet
+          </h2>
         </>
       )}
     </>

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { PageLink as Link } from '@/components/page-link';
 
 export default function AdminNav() {
   return (

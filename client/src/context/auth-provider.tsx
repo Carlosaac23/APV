@@ -15,8 +15,8 @@ interface AuthContextValue {
   setLoading: Dispatch<SetStateAction<boolean>>;
   authUser: () => Promise<void>;
   logout: () => void;
-  updateProfile: (profileData: ProfileInput) => Promise<void>;
-  savePassword: (passwordData: PasswordInput) => Promise<void>;
+  updateProfile: (profileData: ProfileInput) => Promise<boolean>;
+  savePassword: (passwordData: PasswordInput) => Promise<boolean>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -56,47 +56,37 @@ export function AuthProvider({ children }: PropsWithChildren) {
 
   async function updateProfile(profileData: ProfileInput) {
     const token = localStorage.getItem('apv_token');
-
-    if (!token || !auth) {
-      setAuth(null);
-      setLoading(false);
-      return;
-    }
-
+    if (!token || !auth) return false;
+    const accountId = auth._id;
     try {
-      const URL = `/veterinarians/profile/${auth._id}`;
-      const { data } = await apiRequest<{ msg: string }>(URL, {
+      const { data } = await apiRequest<{ msg: string }>(`/veterinarians/profile/${accountId}`, {
         method: 'PUT',
         body: profileData,
         token,
       });
-
+      setAuth(current => (current?._id === accountId ? { ...current, ...profileData } : current));
       toast.success(data.msg);
+      return true;
     } catch (error) {
       toast.error(getApiErrorMessage(error));
+      return false;
     }
   }
 
   async function savePassword(passwordData: PasswordInput) {
     const token = localStorage.getItem('apv_token');
-
-    if (!token) {
-      setAuth(null);
-      setLoading(false);
-      return;
-    }
-
+    if (!token) return false;
     try {
-      const URL = '/veterinarians/update-password';
-      const { data } = await apiRequest<{ msg: string }>(URL, {
+      const { data } = await apiRequest<{ msg: string }>('/veterinarians/update-password', {
         method: 'PUT',
         body: passwordData,
         token,
       });
-
-      toast.success(data?.msg);
+      toast.success(data.msg);
+      return true;
     } catch (error) {
       toast.error(getApiErrorMessage(error));
+      return false;
     }
   }
 

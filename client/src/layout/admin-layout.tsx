@@ -14,5 +14,9 @@ export default function AdminLayout() {
     );
   }
 
-  return <main>{auth?._id ? <Outlet /> : <Navigate to='/' />}</main>;
+  return (
+    <main className='page-content flex-1'>
+      {auth?._id ? <Outlet /> : <Navigate to='/' replace />}
+    </main>
+  );
 }

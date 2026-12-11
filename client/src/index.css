@@ -127,3 +127,115 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+:root {
+  --primary: var(--color-sky-400);
+  --primary-foreground: var(--color-sky-950);
+  --secondary: var(--color-sky-50);
+  --secondary-foreground: var(--color-sky-800);
+  --accent: var(--color-sky-100);
+  --accent-foreground: var(--color-sky-950);
+  --ring: var(--color-sky-400);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-slot='button'] {
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+
+[data-slot='button']:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+[data-slot='input'],
+[data-slot='input-group'],
+[data-slot='textarea'] {
+  min-height: 44px;
+  font-size: 16px;
+  background-color: var(--color-gray-50);
+}
+
+[data-slot='input-group-control'] {
+  font-size: 16px;
+}
+
+[data-slot='input'][data-valid='true'],
+[data-slot='input-group'][data-valid='true'],
+[data-slot='textarea'][data-valid='true'] {
+  border-color: var(--color-green-600);
+}
+
+[data-slot='input'][aria-invalid='true'],
+[data-slot='input-group'][aria-invalid='true'],
+[data-slot='textarea'][aria-invalid='true'] {
+  border-color: var(--color-red-600);
+}
+
+[data-slot='sheet-content'],
+[data-slot='sheet-overlay'] {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-out);
+  transition: none;
+}
+
+[data-slot='alert-dialog-content'],
+[data-slot='alert-dialog-overlay'] {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease-out);
+}
+
+.page-content {
+  view-transition-name: page-content;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(page-content) {
+  animation-duration: 160ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(page-content) {
+  animation: page-fade-out 160ms var(--ease-out) both;
+}
+
+::view-transition-new(page-content) {
+  animation: page-fade-in 160ms var(--ease-out) both;
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='button'],
+  [data-slot='sheet-content'],
+  [data-slot='sheet-overlay'],
+  [data-slot='alert-dialog-content'],
+  [data-slot='alert-dialog-overlay'] {
+    animation: none;
+    transition: none;
+  }
+  [data-slot='button']:active {
+    transform: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

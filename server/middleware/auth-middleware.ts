@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 import { ObjectId } from 'mongodb';
 
 import { env } from '../config/env.js';
-import { client } from '../db/client.js';
+import { db } from '../db/client.js';
 
 export async function checkAuth(req: Request, res: Response, next: NextFunction) {
   let token;
@@ -17,8 +17,7 @@ export async function checkAuth(req: Request, res: Response, next: NextFunction)
         return res.status(403).json({ msg: 'Invalid token.' });
       }
 
-      req.veterinarian = await client
-        .db('apv')
+      req.veterinarian = await db
         .collection('veterinarians')
         .findOne(
           { _id: new ObjectId(tokenDecoded.userID) },

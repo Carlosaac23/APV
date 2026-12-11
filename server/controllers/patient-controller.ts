@@ -4,9 +4,9 @@ import { ObjectId } from 'mongodb';
 
 import type { Patient } from '../schemas/patient-schema.js';
 
-import { client } from '../db/client.js';
+import { db } from '../db/client.js';
 
-const patientClient = client.db('apv').collection('patients');
+const patientClient = db.collection('patients');
 
 export async function addPatient(req: Request, res: Response) {
   const veterinarianRef = req.veterinarian?._id;

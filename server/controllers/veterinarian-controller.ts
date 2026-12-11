@@ -40,7 +40,6 @@ export async function registerVeterinarian(req: Request, res: Response) {
 
     res.status(201).json({
       msg: 'Account successfully created. Please check your email to confirm your account.',
-      newVet,
     });
   } catch (error) {
     console.error(error);

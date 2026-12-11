@@ -6,12 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "pnpm run build && wrangler dev",
+    "preview:deploy": "cf previews deploy",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "deploy": "pnpm run build && wrangler deploy"
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",
@@ -28,18 +28,18 @@
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.35.0",
+    "@cloudflare/vite-plugin": "^2.0.2",
     "@types/node": "^25.9.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.1.1",
+    "cf": "^1.1.0",
     "globals": "^16.5.0",
     "oxfmt": "^0.47.0",
     "oxlint": "^1.43.0",
     "shadcn": "^3.8.5",
     "tw-animate-css": "^1.4.0",
     "typescript": "^7.0.2",
-    "vite": "^8.0.0",
-    "wrangler": "^4.87.0"
+    "vite": "^8.0.0"
   }
 }
